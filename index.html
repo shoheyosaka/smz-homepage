@@ -372,7 +372,57 @@
         transform: none;
       }
 
+      /* 見出しを1文字ずつ表示 */
+      .split-char {
+        display: inline-block;
+        animation: char-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+        animation-delay: calc(0.15s + var(--i) * 0.035s);
+      }
+      @keyframes char-in {
+        from {
+          opacity: 0;
+          transform: translateY(0.45em);
+          filter: blur(8px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+          filter: blur(0);
+        }
+      }
+      /* 2行目のグラデーション（1文字ずつ、行全体で1本のグラデーションに見えるよう位置をずらす） */
+      [data-gradient] .split-char {
+        background-image: linear-gradient(90deg, #439ce4 0%, #5aaeee 55%, #8cc8f4 100%);
+        background-repeat: no-repeat;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      /* イラストの後ろのぼかしの光 */
+      .hero-glow {
+        animation: glow-breathe 9s ease-in-out infinite alternate;
+      }
+      .hero-glow-2 {
+        animation-duration: 11s;
+        animation-delay: -4s;
+      }
+      @keyframes glow-breathe {
+        from {
+          transform: translate(0, 0) scale(1);
+          opacity: 0.8;
+        }
+        to {
+          transform: translate(4%, -3%) scale(1.08);
+          opacity: 1;
+        }
+      }
+
       @media (prefers-reduced-motion: reduce) {
+        .split-char,
+        .hero-glow {
+          animation: none;
+        }
         .process-step::after,
         .process-fill {
           display: none !important;
@@ -397,7 +447,7 @@
     </style>
   </head>
   <body class="bg-white font-sans antialiased">
-    <div class="min-h-screen bg-white text-zinc-950">
+    <div class="min-h-screen bg-white text-[#666666]">
       <header class="sticky top-0 z-50 border-b border-zinc-200/80 bg-white/90 backdrop-blur-lg">
         <div class="mx-auto flex h-18 max-w-7xl items-center justify-between px-5 lg:px-8">
           <a href="#top" class="flex items-center gap-3">
@@ -441,20 +491,26 @@
           <canvas data-grid-particles data-cell="64" data-center="[data-hero-visual]" data-count="16" class="grid-particles pointer-events-none absolute inset-0 size-full" aria-hidden="true"></canvas>
           <!-- スマホでは「見出し → イラスト → ボタン」の順、PCでは左に見出しとボタン・右にイラスト -->
           <div
-            class="relative mx-auto grid max-w-7xl items-center gap-y-10 px-5 py-12 lg:grid-cols-[1.1fr_0.9fr] lg:grid-rows-[1fr_auto_auto_1fr] lg:gap-x-14 lg:gap-y-0 lg:px-8 lg:py-14"
+            class="relative mx-auto grid max-w-7xl items-center gap-y-10 px-5 py-12 lg:grid-cols-[1.2fr_0.8fr] lg:grid-rows-[1fr_auto_auto_1fr] lg:gap-x-14 lg:gap-y-0 lg:px-8 lg:py-16"
           >
             <div class="lg:col-start-1 lg:row-start-2">
-              <div
-                class="hero-reveal hero-reveal-1 mb-7 inline-flex items-center gap-2 rounded-full border border-zinc-300 bg-white px-3 py-1.5 text-xs font-medium text-zinc-600 shadow-sm"
-              >
-                <span class="size-1.5 rounded-full bg-brand"></span>
-                小さな困りごとを解決するサービス
+              <div class="hero-reveal hero-reveal-1 mb-8 flex flex-wrap items-center gap-x-4 gap-y-3">
+                <span
+                  class="inline-flex items-center gap-2 rounded-full border border-zinc-300 bg-white px-3 py-1.5 text-xs font-medium text-zinc-600 shadow-sm"
+                >
+                  <span class="size-1.5 rounded-full bg-brand"></span>
+                  小さな困りごとを解決するサービス
+                </span>
+                <span class="text-[10px] font-medium tracking-[0.22em] text-zinc-400">WEB DESIGN &amp; SYSTEM — OSAKA</span>
               </div>
+              <!-- 見出しは1文字ずつ表示（文字の分割はページ末尾のスクリプト） -->
               <h1
-                class="hero-reveal hero-reveal-2 max-w-3xl text-[clamp(1.65rem,7.5vw,3.75rem)] leading-[1.1] font-semibold tracking-[-0.055em] text-zinc-950 lg:text-6xl"
+                data-split-heading
+                aria-label="お店や個人のお仕事に、ちょうどいいWeb制作。"
+                class="max-w-3xl text-[clamp(1.8rem,8.4vw,4rem)] leading-[1.12] font-medium tracking-[-0.055em] text-[#666666]"
               >
-                <span class="block whitespace-nowrap">お店や個人のお仕事に、</span>
-                <span class="block whitespace-nowrap text-brand">ちょうどいいWeb制作。</span>
+                <span class="block whitespace-nowrap" aria-hidden="true">お店や個人のお仕事に、</span>
+                <span class="block whitespace-nowrap text-brand" data-gradient aria-hidden="true">ちょうどいいWeb制作。</span>
               </h1>
             </div>
             <div class="order-3 lg:col-start-1 lg:row-start-3 lg:mt-7">
@@ -493,20 +549,25 @@
                 <div class="rounded-xl border border-zinc-200 bg-white/80 p-4">
                   <div class="flex items-center gap-2">
                     <span class="font-mono text-[9px] text-zinc-400">01</span>
-                    <span class="text-xs font-semibold text-zinc-800">Web制作</span>
+                    <span class="text-xs font-semibold text-[#666666]">Web制作</span>
                   </div>
                   <p class="mt-2 text-[10px] leading-5 text-zinc-500">ホームページ / LP制作</p>
                 </div>
                 <div class="rounded-xl border border-zinc-200 bg-white/80 p-4">
                   <div class="flex items-center gap-2">
                     <span class="font-mono text-[9px] text-zinc-400">02</span>
-                    <span class="text-xs font-semibold text-zinc-800">システム</span>
+                    <span class="text-xs font-semibold text-[#666666]">システム</span>
                   </div>
                   <p class="mt-2 text-[10px] leading-5 text-zinc-500">予約システム / 小型Webツール / 業務管理Webアプリ</p>
                 </div>
               </div>
             </div>
             <div data-hero-visual class="hero-reveal hero-reveal-3 relative order-2 mx-auto w-full max-w-lg lg:col-start-2 lg:row-span-4 lg:row-start-1">
+              <!-- イラストの後ろのぼかしの光 -->
+              <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+                <span class="hero-glow absolute top-[-6%] left-[-12%] size-[78%] rounded-full bg-brand/45 blur-3xl"></span>
+                <span class="hero-glow hero-glow-2 absolute right-[-14%] bottom-[-6%] size-[62%] rounded-full bg-sky-300/50 blur-3xl"></span>
+              </div>
               <div class="relative aspect-square">
                 <div
                   class="float-main absolute top-[9%] left-[8%] z-10 w-[84%] overflow-hidden rounded-2xl border border-zinc-300 bg-white shadow-2xl shadow-zinc-300/50"
@@ -637,7 +698,7 @@
                     <span class="inline-flex rounded-full border border-zinc-300 bg-white px-4 py-2 text-xs font-semibold text-zinc-500">
                       まずはお悩みから
                     </span>
-                    <h2 class="mt-10 max-w-sm text-3xl leading-tight font-semibold tracking-[-0.04em] text-zinc-950 sm:text-4xl">
+                    <h2 class="mt-10 max-w-sm text-3xl leading-tight font-semibold tracking-[-0.04em] text-[#666666] sm:text-4xl">
                       こんなお悩み、
                       <br />
                       ありませんか？
@@ -665,7 +726,7 @@
                       01
                     </span>
                     <div class="min-w-0 sm:pt-1.5">
-                      <p class="text-xs leading-6 font-medium text-zinc-800 sm:text-base sm:leading-7">事業を始めたので、ホームページを用意したい</p>
+                      <p class="text-xs leading-6 font-medium text-[#666666] sm:text-base sm:leading-7">事業を始めたので、ホームページを用意したい</p>
                     </div>
                   </li>
                   <li class="group flex items-center gap-3 py-5 sm:items-start sm:gap-8 sm:py-8">
@@ -675,7 +736,7 @@
                       02
                     </span>
                     <div class="min-w-0 sm:pt-1.5">
-                      <p class="text-xs leading-6 font-medium text-zinc-800 sm:text-base sm:leading-7">
+                      <p class="text-xs leading-6 font-medium text-[#666666] sm:text-base sm:leading-7">
                         身内で行うイベントなどの、イベント用ミニWebサイトがほしい
                       </p>
                     </div>
@@ -687,7 +748,7 @@
                       03
                     </span>
                     <div class="min-w-0 sm:pt-1.5">
-                      <p class="text-xs leading-6 font-medium text-zinc-800 sm:text-base sm:leading-7">
+                      <p class="text-xs leading-6 font-medium text-[#666666] sm:text-base sm:leading-7">
                         日々の業務や、毎月のデータ集計・事務作業に時間がかかる
                       </p>
                     </div>
@@ -699,7 +760,7 @@
                       04
                     </span>
                     <div class="min-w-0 sm:pt-1.5">
-                      <p class="text-xs leading-6 font-medium text-zinc-800 sm:text-base sm:leading-7">何を作ればいいのか、相談しながら決めたい</p>
+                      <p class="text-xs leading-6 font-medium text-[#666666] sm:text-base sm:leading-7">何を作ればいいのか、相談しながら決めたい</p>
                     </div>
                   </li>
                 </ol>
@@ -739,7 +800,7 @@
                 <span class="h-px w-8 bg-brand"></span>
                 <span>SERVICES</span>
               </div>
-              <h2 class="text-3xl font-semibold tracking-[-0.04em] text-zinc-950 sm:text-4xl">できること</h2>
+              <h2 class="text-3xl font-semibold tracking-[-0.04em] text-[#666666] sm:text-4xl">できること</h2>
               <p class="mt-5 text-base leading-8 text-zinc-600 md:whitespace-nowrap">
                 Webサイトと、仕組みづくり。ビジネスのさまざまな課題を、2つの領域からサポートします。
               </p>
@@ -752,7 +813,7 @@
               </span>
               <div>
                 <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
-                  <p class="text-xs font-semibold text-zinc-800">ご相談前にご確認ください</p>
+                  <p class="text-xs font-semibold text-[#666666]">ご相談前にご確認ください</p>
                   <span class="font-mono text-[9px] tracking-widest text-zinc-400">PLEASE NOTE</span>
                 </div>
                 <p class="mt-1 text-xs leading-6 text-zinc-600">
@@ -874,7 +935,7 @@
                 <span class="h-px w-8 bg-brand"></span>
                 <span>WHY US</span>
               </div>
-              <h2 class="text-3xl font-semibold tracking-[-0.04em] text-zinc-950 sm:text-4xl">しみずWeb制作所が選ばれる理由</h2>
+              <h2 class="text-3xl font-semibold tracking-[-0.04em] text-[#666666] sm:text-4xl">しみずWeb制作所が選ばれる理由</h2>
             </div>
             <div data-reveal="true" class="mt-14 grid border-t border-zinc-300 md:grid-cols-2">
               <div class="border-b border-zinc-300 py-8 md:p-8 md:border-r">
@@ -932,7 +993,7 @@
                   <span class="h-px w-8 bg-brand"></span>
                   <span>SELECTED WORKS</span>
                 </div>
-                <h2 class="text-3xl font-semibold tracking-[-0.04em] text-zinc-950 sm:text-4xl">制作実績</h2>
+                <h2 class="text-3xl font-semibold tracking-[-0.04em] text-[#666666] sm:text-4xl">制作実績</h2>
                 <p class="mt-5 text-base leading-8 text-zinc-600">
                   これまでに制作したWebサイトや業務効率化ツールの一部をご紹介します。
                 </p>
@@ -989,7 +1050,7 @@
                 <span class="h-px w-8 bg-brand"></span>
                 <span>PROCESS</span>
               </div>
-              <h2 class="text-3xl font-semibold tracking-[-0.04em] text-zinc-950 sm:text-4xl">ご依頼の流れ</h2>
+              <h2 class="text-3xl font-semibold tracking-[-0.04em] text-[#666666] sm:text-4xl">ご依頼の流れ</h2>
               <p class="mt-5 text-base leading-8 text-zinc-600">お問い合わせから納品まで、丁寧にコミュニケーションを取りながら進めます。</p>
             </div>
             <ol data-reveal="true" class="mt-10 grid lg:mt-16 lg:grid-cols-5 lg:gap-8">
@@ -1048,7 +1109,7 @@
                 <span class="h-px w-8 bg-brand"></span>
                 <span>PRICE GUIDE</span>
               </div>
-              <h2 class="text-3xl font-semibold tracking-[-0.04em] text-zinc-950 sm:text-4xl">料金の目安</h2>
+              <h2 class="text-3xl font-semibold tracking-[-0.04em] text-[#666666] sm:text-4xl">料金の目安</h2>
               <p class="mt-5 text-base leading-8 text-zinc-600">
                 ほしい内容を選ぶと、費用のおおよその目安がわかります。正式な金額は、お見積もりでご案内します。
               </p>
@@ -1122,7 +1183,7 @@
                     <label class="flex cursor-pointer items-start gap-3 py-4">
                       <input type="checkbox" id="sim-biz-auto" value="150000" data-label="Excel・スプレッドシートの自動化" class="mt-1 accent-brand" />
                       <span class="min-w-0 flex-1">
-                        <span class="block text-sm text-zinc-800">Excel・スプレッドシートの自動化</span>
+                        <span class="block text-sm text-[#666666]">Excel・スプレッドシートの自動化</span>
                         <span class="block text-xs leading-5 text-zinc-500">集計や書類づくりなど、毎月の手作業を自動にします</span>
                       </span>
                       <span class="font-mono text-sm font-semibold whitespace-nowrap">15万円〜</span>
@@ -1130,7 +1191,7 @@
                     <label class="flex cursor-pointer items-start gap-3 py-4">
                       <input type="checkbox" id="sim-biz-app" value="300000" data-label="業務管理のWebアプリ" data-running="server" class="mt-1 accent-brand" />
                       <span class="min-w-0 flex-1">
-                        <span class="block text-sm text-zinc-800">業務管理のWebアプリ</span>
+                        <span class="block text-sm text-[#666666]">業務管理のWebアプリ</span>
                         <span class="block text-xs leading-5 text-zinc-500">顧客・売上・請求などを、ひとつの画面で管理します</span>
                       </span>
                       <span class="font-mono text-sm font-semibold whitespace-nowrap">30万円〜</span>
@@ -1147,7 +1208,7 @@
                     <label class="flex cursor-pointer items-start gap-3 py-4">
                       <input type="checkbox" id="sim-photo" value="10000" data-label="写真の加工" class="mt-1 accent-brand" />
                       <span class="min-w-0 flex-1">
-                        <span class="block text-sm text-zinc-800">写真の加工</span>
+                        <span class="block text-sm text-[#666666]">写真の加工</span>
                         <span class="block text-xs leading-5 text-zinc-500">明るさの調整や切り抜きなど（10枚まで）</span>
                       </span>
                       <span class="font-mono text-sm font-semibold whitespace-nowrap">1万円〜</span>
@@ -1155,7 +1216,7 @@
                     <label class="flex cursor-pointer items-start gap-3 py-4">
                       <input type="checkbox" id="sim-material" value="30000" data-label="ロゴなどの素材作成" class="mt-1 accent-brand" />
                       <span class="min-w-0 flex-1">
-                        <span class="block text-sm text-zinc-800">ロゴなどの素材作成</span>
+                        <span class="block text-sm text-[#666666]">ロゴなどの素材作成</span>
                         <span class="block text-xs leading-5 text-zinc-500">提携しているデザイナーと一緒に作ります</span>
                       </span>
                       <span class="font-mono text-sm font-semibold whitespace-nowrap">3万円〜</span>
@@ -1163,7 +1224,7 @@
                     <label class="flex cursor-pointer items-start gap-3 py-4">
                       <input type="checkbox" id="sim-gsc" value="10000" data-label="Google Search Console の設定" class="mt-1 accent-brand" />
                       <span class="min-w-0 flex-1">
-                        <span class="block text-sm text-zinc-800">Google Search Console の設定</span>
+                        <span class="block text-sm text-[#666666]">Google Search Console の設定</span>
                         <span class="block text-xs leading-5 text-zinc-500">Google の検索に早く載るよう登録します</span>
                       </span>
                       <span class="font-mono text-sm font-semibold whitespace-nowrap">1万円</span>
@@ -1171,7 +1232,7 @@
                     <label class="flex cursor-pointer items-start gap-3 py-4">
                       <input type="checkbox" id="sim-stripe" value="100000" data-label="Stripe の設定一式" data-running="stripe" data-sync="stripe" class="mt-1 accent-brand" />
                       <span class="min-w-0 flex-1">
-                        <span class="block text-sm text-zinc-800">オンライン決済（Stripe）の設定一式</span>
+                        <span class="block text-sm text-[#666666]">オンライン決済（Stripe）の設定一式</span>
                         <span class="block text-xs leading-5 text-zinc-500">API 連携やサイトへの組み込みは別途お見積もり</span>
                       </span>
                       <span class="font-mono text-sm font-semibold whitespace-nowrap">10万円〜</span>
@@ -1179,7 +1240,7 @@
                     <label class="flex cursor-pointer items-start gap-3 py-4">
                       <input type="checkbox" id="sim-booking" value="100000" data-label="予約システム" data-running="server" class="mt-1 accent-brand" />
                       <span class="min-w-0 flex-1">
-                        <span class="block text-sm text-zinc-800">予約システム</span>
+                        <span class="block text-sm text-[#666666]">予約システム</span>
                         <span class="block text-xs leading-5 text-zinc-500">ホームページから予約を受け付けて管理します</span>
                       </span>
                       <span class="font-mono text-sm font-semibold whitespace-nowrap">10万円〜</span>
@@ -1187,7 +1248,7 @@
                     <label class="flex cursor-pointer items-start gap-3 py-4">
                       <input type="checkbox" id="sim-cms" value="100000" data-label="メニュー・お知らせ・ブログの更新機能（CMS）" data-running="server" class="mt-1 accent-brand" />
                       <span class="min-w-0 flex-1">
-                        <span class="block text-sm text-zinc-800">メニュー・お知らせ・ブログの更新機能（CMS）</span>
+                        <span class="block text-sm text-[#666666]">メニュー・お知らせ・ブログの更新機能（CMS）</span>
                         <span class="block text-xs leading-5 text-zinc-500">管理画面から、ご自身で記事や項目を更新できます</span>
                       </span>
                       <span class="font-mono text-sm font-semibold whitespace-nowrap">10万円〜</span>
@@ -1204,7 +1265,7 @@
                     <label class="flex cursor-pointer items-start gap-3 py-4">
                       <input type="checkbox" id="sim-biz-migrate" value="50000" data-label="データの移行" class="mt-1 accent-brand" />
                       <span class="min-w-0 flex-1">
-                        <span class="block text-sm text-zinc-800">データの移行</span>
+                        <span class="block text-sm text-[#666666]">データの移行</span>
                         <span class="block text-xs leading-5 text-zinc-500">今のExcel・紙の台帳のデータを、新しいツールに取り込みます</span>
                       </span>
                       <span class="font-mono text-sm font-semibold whitespace-nowrap">5万円〜</span>
@@ -1212,7 +1273,7 @@
                     <label class="flex cursor-pointer items-start gap-3 py-4">
                       <input type="checkbox" id="sim-biz-login" value="150000" data-label="スタッフごとのログイン・権限" class="mt-1 accent-brand" />
                       <span class="min-w-0 flex-1">
-                        <span class="block text-sm text-zinc-800">スタッフごとのログイン・権限</span>
+                        <span class="block text-sm text-[#666666]">スタッフごとのログイン・権限</span>
                         <span class="block text-xs leading-5 text-zinc-500">人ごとにログインし、見られる・触れる範囲を分けます</span>
                       </span>
                       <span class="font-mono text-sm font-semibold whitespace-nowrap">15万円〜</span>
@@ -1220,7 +1281,7 @@
                     <label class="flex cursor-pointer items-start gap-3 py-4">
                       <input type="checkbox" id="sim-biz-pdf" value="80000" data-label="帳票・PDFの出力" class="mt-1 accent-brand" />
                       <span class="min-w-0 flex-1">
-                        <span class="block text-sm text-zinc-800">帳票・PDFの出力</span>
+                        <span class="block text-sm text-[#666666]">帳票・PDFの出力</span>
                         <span class="block text-xs leading-5 text-zinc-500">請求書・見積書・一覧表などをPDFで出せるようにします</span>
                       </span>
                       <span class="font-mono text-sm font-semibold whitespace-nowrap">8万円〜</span>
@@ -1228,7 +1289,7 @@
                     <label class="flex cursor-pointer items-start gap-3 py-4">
                       <input type="checkbox" id="sim-biz-notify" value="80000" data-label="通知機能（メール・LINE）" class="mt-1 accent-brand" />
                       <span class="min-w-0 flex-1">
-                        <span class="block text-sm text-zinc-800">通知機能（メール・LINE）</span>
+                        <span class="block text-sm text-[#666666]">通知機能（メール・LINE）</span>
                         <span class="block text-xs leading-5 text-zinc-500">予約のリマインドや締め切りを、メール・LINEで知らせます</span>
                       </span>
                       <span class="font-mono text-sm font-semibold whitespace-nowrap">8万円〜</span>
@@ -1236,7 +1297,7 @@
                     <label class="flex cursor-pointer items-start gap-3 py-4">
                       <input type="checkbox" id="sim-biz-api" value="150000" data-label="外部サービスとの連携" class="mt-1 accent-brand" />
                       <span class="min-w-0 flex-1">
-                        <span class="block text-sm text-zinc-800">外部サービスとの連携</span>
+                        <span class="block text-sm text-[#666666]">外部サービスとの連携</span>
                         <span class="block text-xs leading-5 text-zinc-500">会計ソフト・Googleカレンダー・LINEなどとつなぎます</span>
                       </span>
                       <span class="font-mono text-sm font-semibold whitespace-nowrap">15万円〜</span>
@@ -1244,7 +1305,7 @@
                     <label class="flex cursor-pointer items-start gap-3 py-4">
                       <input type="checkbox" id="sim-biz-stripe" value="100000" data-label="Stripe の設定一式" data-running="stripe" data-sync="stripe" class="mt-1 accent-brand" />
                       <span class="min-w-0 flex-1">
-                        <span class="block text-sm text-zinc-800">オンライン決済（Stripe）の設定一式</span>
+                        <span class="block text-sm text-[#666666]">オンライン決済（Stripe）の設定一式</span>
                         <span class="block text-xs leading-5 text-zinc-500">API 連携やツールへの組み込みは別途お見積もり</span>
                       </span>
                       <span class="font-mono text-sm font-semibold whitespace-nowrap">10万円〜</span>
@@ -1252,7 +1313,7 @@
                     <label class="flex cursor-pointer items-start gap-3 py-4">
                       <input type="checkbox" id="sim-biz-manual" value="50000" data-label="使い方の説明・マニュアル作成" class="mt-1 accent-brand" />
                       <span class="min-w-0 flex-1">
-                        <span class="block text-sm text-zinc-800">使い方の説明・マニュアル作成</span>
+                        <span class="block text-sm text-[#666666]">使い方の説明・マニュアル作成</span>
                         <span class="block text-xs leading-5 text-zinc-500">スタッフ向けの説明会や、操作マニュアルを用意します</span>
                       </span>
                       <span class="font-mono text-sm font-semibold whitespace-nowrap">5万円〜</span>
@@ -1265,11 +1326,11 @@
               <div class="rounded-2xl border border-brand/30 bg-white p-6 shadow-xl shadow-zinc-200/60 sm:p-8 lg:sticky lg:top-24">
                 <span class="font-mono text-[10px] tracking-widest text-brand">ESTIMATE</span>
                 <h3 class="mt-2 text-lg font-semibold">制作費の目安</h3>
-                <p class="mt-3 font-mono text-4xl font-semibold tracking-tight text-zinc-950" aria-live="polite" data-sim-total>約5万円〜</p>
+                <p class="mt-3 font-mono text-4xl font-semibold tracking-tight text-[#666666]" aria-live="polite" data-sim-total>約5万円〜</p>
                 <ul data-sim-items class="mt-4 grid gap-1.5 border-t border-zinc-200 pt-4 text-xs text-zinc-600"></ul>
 
                 <div class="mt-6 rounded-xl bg-zinc-50 p-4">
-                  <p class="text-xs font-semibold text-zinc-800">毎年・毎月かかる費用<span class="ml-1 font-normal text-zinc-500">（お客様のご負担）</span></p>
+                  <p class="text-xs font-semibold text-[#666666]">毎年・毎月かかる費用<span class="ml-1 font-normal text-zinc-500">（お客様のご負担）</span></p>
                   <ul class="mt-2 grid gap-1.5 text-xs text-zinc-600">
                     <li class="flex justify-between gap-3"><span>ドメイン代</span><span class="font-mono whitespace-nowrap">年 1,500円前後〜</span></li>
                     <li data-running-row="server" hidden class="flex justify-between gap-3"><span>サーバー代</span><span class="font-mono whitespace-nowrap">月 0〜1万円ほど</span></li>
@@ -1287,7 +1348,7 @@
 
             <div data-reveal="true" class="mt-5">
               <div class="rounded-2xl border border-zinc-200 bg-zinc-50 p-6 lg:max-w-[calc(65%-0.5rem)]">
-                <p class="text-sm font-semibold text-zinc-900">修正について</p>
+                <p class="text-sm font-semibold text-[#666666]">修正について</p>
                 <ul class="mt-3 grid gap-1.5 text-xs leading-6 text-zinc-600">
                   <li class="flex justify-between gap-3"><span>公開前の修正（3回まで）</span><span class="font-mono font-semibold whitespace-nowrap text-brand">制作費に含む</span></li>
                   <li class="flex justify-between gap-3"><span>公開前の修正（4回目以降）</span><span class="font-mono font-semibold whitespace-nowrap">1回 10,000円</span></li>
@@ -1305,7 +1366,7 @@
                 <span class="h-px w-8 bg-brand"></span>
                 <span>FAQ</span>
               </div>
-              <h2 class="text-3xl font-semibold tracking-[-0.04em] text-zinc-950 sm:text-4xl">よくある質問</h2>
+              <h2 class="text-3xl font-semibold tracking-[-0.04em] text-[#666666] sm:text-4xl">よくある質問</h2>
             </div>
             <div data-reveal="true" class="mt-12 divide-y divide-zinc-300 border-y border-zinc-300">
               <details class="group py-1" open="">
@@ -1450,14 +1511,14 @@
                     <span class="h-px w-8 bg-brand"></span>
                     <span>PROFILE</span>
                   </div>
-                  <h2 class="text-3xl font-semibold tracking-[-0.04em] text-zinc-950 sm:text-4xl">つくる人のこと</h2>
+                  <h2 class="text-3xl font-semibold tracking-[-0.04em] text-[#666666] sm:text-4xl">つくる人のこと</h2>
                 </div>
                 <div class="mt-8 space-y-5 text-sm leading-8 text-zinc-600">
                   <p>大阪を中心に、Webアプリケーション開発の経験を活かして、個人事業主や小さなお店のWeb制作・業務効率化をサポートしています。</p>
                   <p>
                     ホームページの制作から、日々の業務を効率化するツールの開発まで、お客様の目的や課題に合わせたご提案を大切にしています。
                   </p>
-                  <p class="border-l-2 border-brand pl-5 font-medium text-zinc-900">
+                  <p class="border-l-2 border-brand pl-5 font-medium text-[#666666]">
                     「こんなことを実現したい」という想いを、技術と工夫でカタチにするお手伝いをします。
                   </p>
                 </div>
@@ -1472,7 +1533,7 @@
         </section>
         <section id="contact" class="px-3 pb-3 sm:px-5 sm:pb-5">
           <div
-            class="relative overflow-hidden rounded-3xl border border-brand/20 bg-brand/10 px-5 py-20 text-center text-zinc-950 sm:px-8 lg:py-28"
+            class="relative overflow-hidden rounded-3xl border border-brand/20 bg-brand/10 px-5 py-20 text-center text-[#666666] sm:px-8 lg:py-28"
           >
             <div
               class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,#439CE4_1px,transparent_1px)] bg-[size:24px_24px] opacity-[0.16]"
@@ -1531,6 +1592,12 @@
             <p class="text-xs text-zinc-500">大阪を中心に、個人事業主・小さなお店のWeb制作と業務効率化</p>
             <p class="mt-1 text-[10px] tracking-wider text-zinc-400">© 2025 しみずWEB制作所. ALL RIGHTS RESERVED.</p>
           </div>
+        </div>
+        <!-- 大きなロゴタイプ -->
+        <div class="mx-auto mt-8 max-w-7xl" aria-hidden="true">
+          <p class="border-t border-zinc-200 pt-4 text-[clamp(2.4rem,10.5vw,9.5rem)] leading-none font-medium tracking-[-0.06em] whitespace-nowrap text-[#666666]">
+            Shimizu Web<span class="text-brand">.</span>
+          </p>
         </div>
       </footer>
     </div>
@@ -1629,6 +1696,36 @@
         });
         form.addEventListener("submit", (event) => event.preventDefault());
         update();
+      })();
+    </script>
+    <script>
+      // ヒーローの見出しを1文字ずつ <span> に分け、2行目のグラデーションを行全体でつなげる
+      (() => {
+        const heading = document.querySelector("[data-split-heading]");
+        if (!heading) return;
+        let index = 0;
+        heading.querySelectorAll(":scope > span").forEach((line) => {
+          const chars = Array.from(line.textContent.trim());
+          line.textContent = "";
+          chars.forEach((char) => {
+            const span = document.createElement("span");
+            span.className = "split-char";
+            span.style.setProperty("--i", index++);
+            span.textContent = char;
+            line.appendChild(span);
+          });
+        });
+        const line = heading.querySelector("[data-gradient]");
+        const fit = () => {
+          const width = line.scrollWidth;
+          line.querySelectorAll(".split-char").forEach((span) => {
+            span.style.backgroundSize = `${width}px 100%`;
+            span.style.backgroundPosition = `${-span.offsetLeft + line.offsetLeft}px 0`;
+          });
+        };
+        fit();
+        document.fonts?.ready.then(fit);
+        window.addEventListener("resize", fit);
       })();
     </script>
     <script src="/grid-particles.js"></script>

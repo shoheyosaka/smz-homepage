@@ -330,6 +330,10 @@
         }
       }
 
+      [hidden] {
+        display: none !important;
+      }
+
       /* ボタンの光沢 */
       .cta-shine {
         position: relative;
@@ -1046,63 +1050,252 @@
               </div>
               <h2 class="text-3xl font-semibold tracking-[-0.04em] text-zinc-950 sm:text-4xl">料金の目安</h2>
               <p class="mt-5 text-base leading-8 text-zinc-600">
-                ご相談内容に合わせて個別にお見積もりします。まずは予算感だけでも気軽にお聞かせください。
+                ほしい内容を選ぶと、費用のおおよその目安がわかります。正式な金額は、お見積もりでご案内します。
               </p>
             </div>
 
-            <div data-reveal="true" class="mt-12 grid gap-5 lg:grid-cols-2">
-              <!-- 制作費 -->
-              <div class="flex flex-col rounded-2xl border border-zinc-200 bg-white p-6 sm:p-8">
-                <span class="font-mono text-[10px] tracking-widest text-zinc-400">PRODUCTION</span>
-                <h3 class="mt-2 text-lg font-semibold">制作費</h3>
-                <p class="mt-1 text-xs leading-6 text-zinc-500">はじめに一度だけかかる費用です。</p>
-                <dl class="mt-6 divide-y divide-zinc-200 border-y border-zinc-200">
-                  <div class="flex items-baseline justify-between gap-4 py-4">
-                    <dt class="text-sm text-zinc-700">ホームページ・LP制作</dt>
-                    <dd class="font-mono text-base font-semibold whitespace-nowrap">5万円〜</dd>
+            <!-- 料金シミュレータ：選んだ項目の下限を足して表示する -->
+            <form data-price-sim data-reveal="true" class="mt-12 grid items-start gap-5 lg:grid-cols-[1.3fr_0.7fr]">
+              <div class="grid gap-5">
+                <fieldset class="rounded-2xl border border-zinc-200 bg-white p-6 sm:p-8">
+                  <legend class="sr-only">作りたいもの</legend>
+                  <span class="font-mono text-[10px] tracking-widest text-zinc-400">STEP 1</span>
+                  <h3 class="mt-2 text-lg font-semibold">作りたいもの</h3>
+                  <p class="mt-1 text-xs leading-6 text-zinc-500">どちらかを選んでください。</p>
+                  <div class="mt-5 grid gap-3 sm:grid-cols-2">
+                    <label class="flex cursor-pointer flex-col gap-1 rounded-xl border border-zinc-200 p-4 transition hover:border-zinc-400 data-[selected]:border-brand data-[selected]:bg-brand/5">
+                      <span class="flex items-center gap-2">
+                        <input type="radio" id="sim-kind-web" name="kind" data-kind="web" class="accent-brand" checked />
+                        <span class="text-sm font-semibold">ホームページ</span>
+                      </span>
+                      <span class="text-xs text-zinc-500">お店や事業の紹介サイト・LP</span>
+                    </label>
+                    <label class="flex cursor-pointer flex-col gap-1 rounded-xl border border-zinc-200 p-4 transition hover:border-zinc-400 data-[selected]:border-brand data-[selected]:bg-brand/5">
+                      <span class="flex items-center gap-2">
+                        <input type="radio" id="sim-kind-biz" name="kind" data-kind="biz" class="accent-brand" />
+                        <span class="text-sm font-semibold">業務効率化・システム</span>
+                      </span>
+                      <span class="text-xs text-zinc-500">Excel作業の自動化・業務管理ツール</span>
+                    </label>
                   </div>
-                  <div class="flex items-baseline justify-between gap-4 py-4">
-                    <dt class="text-sm text-zinc-700">業務自動化</dt>
-                    <dd class="font-mono text-base font-semibold whitespace-nowrap">10万円〜</dd>
+                </fieldset>
+
+                <fieldset data-kind-section="web" class="rounded-2xl border border-zinc-200 bg-white p-6 sm:p-8">
+                  <legend class="sr-only">ホームページの大きさ</legend>
+                  <span class="font-mono text-[10px] tracking-widest text-zinc-400">STEP 2</span>
+                  <h3 class="mt-2 text-lg font-semibold">ホームページの大きさ</h3>
+                  <p class="mt-1 text-xs leading-6 text-zinc-500">どれか1つを選んでください。</p>
+                  <div class="mt-5 grid gap-3 sm:grid-cols-3">
+                    <label class="flex cursor-pointer flex-col gap-1 rounded-xl border border-zinc-200 p-4 transition hover:border-zinc-400 data-[selected]:border-brand data-[selected]:bg-brand/5">
+                      <span class="flex items-center gap-2">
+                        <input type="radio" id="sim-base-1" name="base" value="50000" data-label="ホームページ（1ページ）" class="accent-brand" checked />
+                        <span class="text-sm font-semibold">1ページ</span>
+                      </span>
+                      <span class="text-xs text-zinc-500">LP・名刺代わりのサイト</span>
+                      <span class="mt-1 font-mono text-sm font-semibold">5万円〜</span>
+                    </label>
+                    <label class="flex cursor-pointer flex-col gap-1 rounded-xl border border-zinc-200 p-4 transition hover:border-zinc-400 data-[selected]:border-brand data-[selected]:bg-brand/5">
+                      <span class="flex items-center gap-2">
+                        <input type="radio" id="sim-base-5" name="base" value="100000" data-label="ホームページ（〜5ページ）" class="accent-brand" />
+                        <span class="text-sm font-semibold">〜5ページ</span>
+                      </span>
+                      <span class="text-xs text-zinc-500">お店・事務所の紹介サイト</span>
+                      <span class="mt-1 font-mono text-sm font-semibold">10万円〜</span>
+                    </label>
+                    <label class="flex cursor-pointer flex-col gap-1 rounded-xl border border-zinc-200 p-4 transition hover:border-zinc-400 data-[selected]:border-brand data-[selected]:bg-brand/5">
+                      <span class="flex items-center gap-2">
+                        <input type="radio" id="sim-base-10" name="base" value="150000" data-label="ホームページ（6〜10ページ）" class="accent-brand" />
+                        <span class="text-sm font-semibold">6〜10ページ</span>
+                      </span>
+                      <span class="text-xs text-zinc-500">メニューや実績が多いサイト</span>
+                      <span class="mt-1 font-mono text-sm font-semibold">15万円〜</span>
+                    </label>
                   </div>
-                  <div class="flex items-baseline justify-between gap-4 py-4">
-                    <dt class="text-sm text-zinc-700">小規模Webアプリ</dt>
-                    <dd class="font-mono text-base font-semibold whitespace-nowrap">10万円〜</dd>
+                </fieldset>
+
+                <fieldset data-kind-section="biz" hidden class="rounded-2xl border border-zinc-200 bg-white p-6 sm:p-8">
+                  <legend class="sr-only">業務効率化の内容</legend>
+                  <span class="font-mono text-[10px] tracking-widest text-zinc-400">STEP 2</span>
+                  <h3 class="mt-2 text-lg font-semibold">業務効率化の内容</h3>
+                  <p class="mt-1 text-xs leading-6 text-zinc-500">近いものを選んでください（いくつでも）。</p>
+                  <div class="mt-5 divide-y divide-zinc-200 border-y border-zinc-200">
+                    <label class="flex cursor-pointer items-start gap-3 py-4">
+                      <input type="checkbox" id="sim-biz-auto" value="150000" data-label="Excel・スプレッドシートの自動化" class="mt-1 accent-brand" />
+                      <span class="min-w-0 flex-1">
+                        <span class="block text-sm text-zinc-800">Excel・スプレッドシートの自動化</span>
+                        <span class="block text-xs leading-5 text-zinc-500">集計や書類づくりなど、毎月の手作業を自動にします</span>
+                      </span>
+                      <span class="font-mono text-sm font-semibold whitespace-nowrap">15万円〜</span>
+                    </label>
+                    <label class="flex cursor-pointer items-start gap-3 py-4">
+                      <input type="checkbox" id="sim-biz-app" value="300000" data-label="業務管理のWebアプリ" data-running="server" class="mt-1 accent-brand" />
+                      <span class="min-w-0 flex-1">
+                        <span class="block text-sm text-zinc-800">業務管理のWebアプリ</span>
+                        <span class="block text-xs leading-5 text-zinc-500">顧客・売上・請求などを、ひとつの画面で管理します</span>
+                      </span>
+                      <span class="font-mono text-sm font-semibold whitespace-nowrap">30万円〜</span>
+                    </label>
                   </div>
-                </dl>
-                <p class="mt-auto pt-5 text-xs leading-6 text-zinc-500">ページ数や機能、規模によって変わります。</p>
+                </fieldset>
+
+                <fieldset data-kind-section="web" class="rounded-2xl border border-zinc-200 bg-white p-6 sm:p-8">
+                  <legend class="sr-only">ホームページのオプション</legend>
+                  <span class="font-mono text-[10px] tracking-widest text-zinc-400">STEP 3</span>
+                  <h3 class="mt-2 text-lg font-semibold">ホームページのオプション</h3>
+                  <p class="mt-1 text-xs leading-6 text-zinc-500">必要なものをいくつでも選べます。</p>
+                  <div class="mt-5 divide-y divide-zinc-200 border-y border-zinc-200">
+                    <label class="flex cursor-pointer items-start gap-3 py-4">
+                      <input type="checkbox" id="sim-photo" value="10000" data-label="写真の加工" class="mt-1 accent-brand" />
+                      <span class="min-w-0 flex-1">
+                        <span class="block text-sm text-zinc-800">写真の加工</span>
+                        <span class="block text-xs leading-5 text-zinc-500">明るさの調整や切り抜きなど（10枚まで）</span>
+                      </span>
+                      <span class="font-mono text-sm font-semibold whitespace-nowrap">1万円〜</span>
+                    </label>
+                    <label class="flex cursor-pointer items-start gap-3 py-4">
+                      <input type="checkbox" id="sim-material" value="30000" data-label="ロゴなどの素材作成" class="mt-1 accent-brand" />
+                      <span class="min-w-0 flex-1">
+                        <span class="block text-sm text-zinc-800">ロゴなどの素材作成</span>
+                        <span class="block text-xs leading-5 text-zinc-500">提携しているデザイナーと一緒に作ります</span>
+                      </span>
+                      <span class="font-mono text-sm font-semibold whitespace-nowrap">3万円〜</span>
+                    </label>
+                    <label class="flex cursor-pointer items-start gap-3 py-4">
+                      <input type="checkbox" id="sim-gsc" value="10000" data-label="Google Search Console の設定" class="mt-1 accent-brand" />
+                      <span class="min-w-0 flex-1">
+                        <span class="block text-sm text-zinc-800">Google Search Console の設定</span>
+                        <span class="block text-xs leading-5 text-zinc-500">Google の検索に早く載るよう登録します</span>
+                      </span>
+                      <span class="font-mono text-sm font-semibold whitespace-nowrap">1万円</span>
+                    </label>
+                    <label class="flex cursor-pointer items-start gap-3 py-4">
+                      <input type="checkbox" id="sim-stripe" value="100000" data-label="Stripe の設定一式" data-running="stripe" data-sync="stripe" class="mt-1 accent-brand" />
+                      <span class="min-w-0 flex-1">
+                        <span class="block text-sm text-zinc-800">オンライン決済（Stripe）の設定一式</span>
+                        <span class="block text-xs leading-5 text-zinc-500">API 連携やサイトへの組み込みは別途お見積もり</span>
+                      </span>
+                      <span class="font-mono text-sm font-semibold whitespace-nowrap">10万円〜</span>
+                    </label>
+                    <label class="flex cursor-pointer items-start gap-3 py-4">
+                      <input type="checkbox" id="sim-booking" value="100000" data-label="予約システム" data-running="server" class="mt-1 accent-brand" />
+                      <span class="min-w-0 flex-1">
+                        <span class="block text-sm text-zinc-800">予約システム</span>
+                        <span class="block text-xs leading-5 text-zinc-500">ホームページから予約を受け付けて管理します</span>
+                      </span>
+                      <span class="font-mono text-sm font-semibold whitespace-nowrap">10万円〜</span>
+                    </label>
+                    <label class="flex cursor-pointer items-start gap-3 py-4">
+                      <input type="checkbox" id="sim-cms" value="100000" data-label="メニュー・お知らせ・ブログの更新機能（CMS）" data-running="server" class="mt-1 accent-brand" />
+                      <span class="min-w-0 flex-1">
+                        <span class="block text-sm text-zinc-800">メニュー・お知らせ・ブログの更新機能（CMS）</span>
+                        <span class="block text-xs leading-5 text-zinc-500">管理画面から、ご自身で記事や項目を更新できます</span>
+                      </span>
+                      <span class="font-mono text-sm font-semibold whitespace-nowrap">10万円〜</span>
+                    </label>
+                  </div>
+                </fieldset>
+
+                <fieldset data-kind-section="biz" hidden class="rounded-2xl border border-zinc-200 bg-white p-6 sm:p-8">
+                  <legend class="sr-only">業務効率化のオプション</legend>
+                  <span class="font-mono text-[10px] tracking-widest text-zinc-400">STEP 3</span>
+                  <h3 class="mt-2 text-lg font-semibold">業務効率化のオプション</h3>
+                  <p class="mt-1 text-xs leading-6 text-zinc-500">必要なものをいくつでも選べます。</p>
+                  <div class="mt-5 divide-y divide-zinc-200 border-y border-zinc-200">
+                    <label class="flex cursor-pointer items-start gap-3 py-4">
+                      <input type="checkbox" id="sim-biz-migrate" value="50000" data-label="データの移行" class="mt-1 accent-brand" />
+                      <span class="min-w-0 flex-1">
+                        <span class="block text-sm text-zinc-800">データの移行</span>
+                        <span class="block text-xs leading-5 text-zinc-500">今のExcel・紙の台帳のデータを、新しいツールに取り込みます</span>
+                      </span>
+                      <span class="font-mono text-sm font-semibold whitespace-nowrap">5万円〜</span>
+                    </label>
+                    <label class="flex cursor-pointer items-start gap-3 py-4">
+                      <input type="checkbox" id="sim-biz-login" value="150000" data-label="スタッフごとのログイン・権限" class="mt-1 accent-brand" />
+                      <span class="min-w-0 flex-1">
+                        <span class="block text-sm text-zinc-800">スタッフごとのログイン・権限</span>
+                        <span class="block text-xs leading-5 text-zinc-500">人ごとにログインし、見られる・触れる範囲を分けます</span>
+                      </span>
+                      <span class="font-mono text-sm font-semibold whitespace-nowrap">15万円〜</span>
+                    </label>
+                    <label class="flex cursor-pointer items-start gap-3 py-4">
+                      <input type="checkbox" id="sim-biz-pdf" value="80000" data-label="帳票・PDFの出力" class="mt-1 accent-brand" />
+                      <span class="min-w-0 flex-1">
+                        <span class="block text-sm text-zinc-800">帳票・PDFの出力</span>
+                        <span class="block text-xs leading-5 text-zinc-500">請求書・見積書・一覧表などをPDFで出せるようにします</span>
+                      </span>
+                      <span class="font-mono text-sm font-semibold whitespace-nowrap">8万円〜</span>
+                    </label>
+                    <label class="flex cursor-pointer items-start gap-3 py-4">
+                      <input type="checkbox" id="sim-biz-notify" value="80000" data-label="通知機能（メール・LINE）" class="mt-1 accent-brand" />
+                      <span class="min-w-0 flex-1">
+                        <span class="block text-sm text-zinc-800">通知機能（メール・LINE）</span>
+                        <span class="block text-xs leading-5 text-zinc-500">予約のリマインドや締め切りを、メール・LINEで知らせます</span>
+                      </span>
+                      <span class="font-mono text-sm font-semibold whitespace-nowrap">8万円〜</span>
+                    </label>
+                    <label class="flex cursor-pointer items-start gap-3 py-4">
+                      <input type="checkbox" id="sim-biz-api" value="150000" data-label="外部サービスとの連携" class="mt-1 accent-brand" />
+                      <span class="min-w-0 flex-1">
+                        <span class="block text-sm text-zinc-800">外部サービスとの連携</span>
+                        <span class="block text-xs leading-5 text-zinc-500">会計ソフト・Googleカレンダー・LINEなどとつなぎます</span>
+                      </span>
+                      <span class="font-mono text-sm font-semibold whitespace-nowrap">15万円〜</span>
+                    </label>
+                    <label class="flex cursor-pointer items-start gap-3 py-4">
+                      <input type="checkbox" id="sim-biz-stripe" value="100000" data-label="Stripe の設定一式" data-running="stripe" data-sync="stripe" class="mt-1 accent-brand" />
+                      <span class="min-w-0 flex-1">
+                        <span class="block text-sm text-zinc-800">オンライン決済（Stripe）の設定一式</span>
+                        <span class="block text-xs leading-5 text-zinc-500">API 連携やツールへの組み込みは別途お見積もり</span>
+                      </span>
+                      <span class="font-mono text-sm font-semibold whitespace-nowrap">10万円〜</span>
+                    </label>
+                    <label class="flex cursor-pointer items-start gap-3 py-4">
+                      <input type="checkbox" id="sim-biz-manual" value="50000" data-label="使い方の説明・マニュアル作成" class="mt-1 accent-brand" />
+                      <span class="min-w-0 flex-1">
+                        <span class="block text-sm text-zinc-800">使い方の説明・マニュアル作成</span>
+                        <span class="block text-xs leading-5 text-zinc-500">スタッフ向けの説明会や、操作マニュアルを用意します</span>
+                      </span>
+                      <span class="font-mono text-sm font-semibold whitespace-nowrap">5万円〜</span>
+                    </label>
+                  </div>
+                </fieldset>
               </div>
 
-              <!-- 公開・運用費 -->
-              <div class="flex flex-col rounded-2xl border border-zinc-200 bg-zinc-50 p-6 sm:p-8">
-                <span class="font-mono text-[10px] tracking-widest text-zinc-400">RUNNING COST</span>
-                <h3 class="mt-2 text-lg font-semibold">公開・運用費</h3>
-                <p class="mt-1 text-xs leading-6 text-zinc-500">公開後、毎年・毎月かかる費用です。</p>
-                <dl class="mt-6 divide-y divide-zinc-200 border-y border-zinc-200">
-                  <div class="py-4">
-                    <div class="flex items-baseline justify-between gap-4">
-                      <dt class="text-sm text-zinc-700">ドメイン代</dt>
-                      <dd class="font-mono text-base font-semibold whitespace-nowrap">年 1,500円前後〜</dd>
-                    </div>
-                    <p class="mt-1 text-xs leading-5 text-zinc-500">ホームページの住所（〇〇.com など）<span class="block">※ .jp の場合は年 3,000〜4,000円ほど</span></p>
-                  </div>
-                  <div class="py-4">
-                    <div class="flex items-baseline justify-between gap-4">
-                      <dt class="text-sm text-zinc-700">サーバー代</dt>
-                      <dd class="font-mono text-base font-semibold whitespace-nowrap">月 0〜10,000円ほど</dd>
-                    </div>
-                    <p class="mt-1 text-xs leading-5 text-zinc-500">業務ツール・アプリの場合<span class="block">※ 機能や人数、データ量で変わります</span></p>
-                  </div>
-                </dl>
-                <p class="mt-auto pt-5 text-xs leading-6 text-zinc-500">
-                  制作費とは別に、<strong class="font-semibold text-zinc-800">必ずお客様のご負担</strong>となります。お客様のお名前でご契約いただき、各サービスへ直接お支払いください。
-                </p>
+              <!-- 結果（PCでは右側に追従） -->
+              <div class="rounded-2xl border border-brand/30 bg-white p-6 shadow-xl shadow-zinc-200/60 sm:p-8 lg:sticky lg:top-24">
+                <span class="font-mono text-[10px] tracking-widest text-brand">ESTIMATE</span>
+                <h3 class="mt-2 text-lg font-semibold">制作費の目安</h3>
+                <p class="mt-3 font-mono text-4xl font-semibold tracking-tight text-zinc-950" aria-live="polite" data-sim-total>約5万円〜</p>
+                <ul data-sim-items class="mt-4 grid gap-1.5 border-t border-zinc-200 pt-4 text-xs text-zinc-600"></ul>
+
+                <div class="mt-6 rounded-xl bg-zinc-50 p-4">
+                  <p class="text-xs font-semibold text-zinc-800">毎年・毎月かかる費用<span class="ml-1 font-normal text-zinc-500">（お客様のご負担）</span></p>
+                  <ul class="mt-2 grid gap-1.5 text-xs text-zinc-600">
+                    <li class="flex justify-between gap-3"><span>ドメイン代</span><span class="font-mono whitespace-nowrap">年 1,500円前後〜</span></li>
+                    <li data-running-row="server" hidden class="flex justify-between gap-3"><span>サーバー代</span><span class="font-mono whitespace-nowrap">月 0〜1万円ほど</span></li>
+                    <li data-running-row="stripe" hidden class="flex justify-between gap-3"><span>Stripe の決済手数料</span><span class="font-mono whitespace-nowrap">決済額の3.6%</span></li>
+                  </ul>
+                </div>
+
+                <a data-sim-cta href="https://forms.gle/LRZBeRYDgYt1CrgJ7" target="_blank" rel="noopener noreferrer" class="cta-shine group mt-6 flex items-center justify-center gap-2 rounded-full bg-brand px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-brand/85">
+                  この内容で相談する
+                  <svg aria-hidden="true" class="size-4 shrink-0 transition group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-5-5 5 5-5 5"></path></svg>
+                </a>
+                <p class="mt-3 text-[10px] leading-5 text-zinc-500">金額は目安です。内容を確認したうえで、正式なお見積もりをご案内します。</p>
+              </div>
+            </form>
+
+            <div data-reveal="true" class="mt-5">
+              <div class="rounded-2xl border border-zinc-200 bg-zinc-50 p-6 lg:max-w-[calc(65%-0.5rem)]">
+                <p class="text-sm font-semibold text-zinc-900">修正について</p>
+                <ul class="mt-3 grid gap-1.5 text-xs leading-6 text-zinc-600">
+                  <li class="flex justify-between gap-3"><span>公開前の修正（3回まで）</span><span class="font-mono font-semibold whitespace-nowrap text-brand">制作費に含む</span></li>
+                  <li class="flex justify-between gap-3"><span>公開前の修正（4回目以降）</span><span class="font-mono font-semibold whitespace-nowrap">1回 10,000円</span></li>
+                  <li class="flex justify-between gap-3"><span>公開後の文言修正・画像の差し替え</span><span class="font-mono font-semibold whitespace-nowrap">1回 5,000円</span></li>
+                </ul>
+                <a href="/flow/#make" class="mt-3 inline-block text-xs font-semibold text-brand">修正のルールを詳しく見る →</a>
               </div>
             </div>
-
-            <p class="mt-6 text-xs leading-6 text-zinc-500">
-              ※ 掲載価格はすべて目安です。制作範囲や機能を確認したうえで、正式なお見積もりと実際にかかる運用費をご案内します。
-            </p>
           </div>
         </section>
         <section class="border-y border-zinc-200 bg-zinc-50 py-24 lg:py-32">
@@ -1366,6 +1559,77 @@
         elements.forEach((element) => observer.observe(element));
       })();
 
+
+      // 料金シミュレータ：選んだ項目の金額（下限）を足して表示する
+      (() => {
+        const form = document.querySelector("[data-price-sim]");
+        if (!form) return;
+        const total = form.querySelector("[data-sim-total]");
+        const list = form.querySelector("[data-sim-items]");
+        const cta = form.querySelector("[data-sim-cta]");
+        // Googleフォームの事前入力：ご相談の種類と「料金シミュレータで選んだ内容」に入れる
+        const FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdJNGaKJDMB0_55G-s5v6ca0CI0K7TCFE7Ecgekqcn3FOFAow/viewform";
+        const ENTRY_TYPE = "entry.765706530";
+        const ENTRY_SIMULATOR = "entry.1750276022";
+        const man = (yen) => (yen / 10000).toLocaleString("ja-JP", { maximumFractionDigits: 1 });
+
+        function update() {
+          // 「作りたいもの」に合わせて、STEP 2 の欄を出し分ける
+          const kinds = new Set(Array.from(form.querySelectorAll("input[data-kind]:checked")).map((input) => input.dataset.kind));
+          form.querySelectorAll("[data-kind-section]").forEach((section) => {
+            section.hidden = !kinds.has(section.dataset.kindSection);
+          });
+          // 金額のある項目のうち、表示中の欄で選ばれているものだけを数える
+          // 同じ項目（Stripe）が両方のオプションに表示されていても、1回だけ数える
+          const seen = new Set();
+          const selected = Array.from(form.querySelectorAll("input[data-label]:checked")).filter((input) => {
+            if (input.closest("[data-kind-section]")?.hidden || seen.has(input.dataset.label)) return false;
+            seen.add(input.dataset.label);
+            return true;
+          });
+          const sum = selected.reduce((acc, input) => acc + Number(input.value), 0);
+          total.textContent = selected.length ? `約${man(sum)}万円〜` : "未選択";
+          list.replaceChildren(
+            ...selected.map((input) => {
+              const li = document.createElement("li");
+              li.className = "flex justify-between gap-3";
+              const name = document.createElement("span");
+              name.textContent = input.dataset.label;
+              const price = document.createElement("span");
+              price.className = "font-mono whitespace-nowrap";
+              price.textContent = `${man(Number(input.value))}万円〜`;
+              li.append(name, price);
+              return li;
+            }),
+          );
+          // 「この内容で相談する」のリンク先に、選んだ内容を付ける
+          const summary = [
+            ...selected.map((input) => `・${input.dataset.label}：${man(Number(input.value))}万円〜`),
+            `制作費の目安：約${man(sum)}万円〜`,
+          ].join("\n");
+          const type = kinds.has("web") ? "ホームページ・LP制作" : kinds.has("biz") ? "業務効率化・システム開発" : "その他・まだ決まっていない";
+          const params = new URLSearchParams({ usp: "pp_url", [ENTRY_TYPE]: type, [ENTRY_SIMULATOR]: summary });
+          cta.href = `${FORM_URL}?${params}`;
+          // 選んでいる「作りたいもの」「大きさ」のカードに色を付ける
+          form.querySelectorAll('input[name="base"], input[data-kind]').forEach((input) => {
+            input.closest("label").toggleAttribute("data-selected", input.checked);
+          });
+          // 選んだオプションに応じて、毎月かかる費用の行を出す
+          const running = new Set(selected.map((input) => input.dataset.running).filter(Boolean));
+          form.querySelectorAll("[data-running-row]").forEach((row) => {
+            row.hidden = !running.has(row.dataset.runningRow);
+          });
+        }
+
+        form.addEventListener("change", (event) => {
+          // Stripe など、両方のオプションにある項目はチェックを連動させる
+          const sync = event.target.dataset?.sync;
+          if (sync) form.querySelectorAll(`[data-sync="${sync}"]`).forEach((input) => (input.checked = event.target.checked));
+          update();
+        });
+        form.addEventListener("submit", (event) => event.preventDefault());
+        update();
+      })();
     </script>
     <script src="/grid-particles.js"></script>
   </body>

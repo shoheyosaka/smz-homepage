@@ -1,0 +1,208 @@
+/* system/index.html 用のスタイル。編集したら `npm run build:css` で css/system.css を書き出す */
+@import "tailwindcss" source(none);
+@source "../../system/index.html";
+
+  @theme {
+    --color-brand: #439ce4;
+    --color-gold: #c9a96e; /* 差し色（シャンパンゴールド） */
+    --font-sans: "Noto Sans JP", ui-sans-serif, system-ui, sans-serif;
+    --font-brand: "Zen Maru Gothic", "Noto Sans JP", sans-serif;
+    --font-serif: "Shippori Mincho", "Noto Serif JP", serif; /* 見出し用の明朝体 */
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  /* ヒーローの段階表示 */
+  @keyframes hero-in {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .hero-reveal {
+    animation: hero-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .hero-reveal-1 {
+    animation-delay: 0.05s;
+  }
+  .hero-reveal-2 {
+    animation-delay: 0.15s;
+  }
+  .hero-reveal-3 {
+    animation-delay: 0.25s;
+  }
+  .hero-reveal-4 {
+    animation-delay: 0.35s;
+  }
+  .hero-reveal-5 {
+    animation-delay: 0.45s;
+  }
+
+  /* ヒーローのモックアップがふわっと浮く */
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+  .float-main {
+    animation: float 7s ease-in-out infinite;
+  }
+  .float-card {
+    animation: float 6s ease-in-out 0.8s infinite;
+  }
+  .float-system {
+    animation: float 6.5s ease-in-out 1.6s infinite;
+  }
+
+  @keyframes bar-grow {
+    from {
+      transform: scaleY(0);
+    }
+    to {
+      transform: scaleY(1);
+    }
+  }
+  .dashboard-bar {
+    transform-origin: bottom;
+    animation: bar-grow 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  /* 見出しの左の線を、光の粒が見出しに向かって流れる */
+  span.h-px.w-8.bg-gold {
+    position: relative;
+  }
+  span.h-px.w-8.bg-gold::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 5px;
+    height: 5px;
+    margin-top: -2.5px;
+    border-radius: 9999px;
+    background: var(--color-brand);
+    box-shadow:
+      0 0 6px 2px rgb(67 156 228 / 0.55),
+      -8px 0 6px -2px rgb(67 156 228 / 0.35);
+    opacity: 0;
+    animation: line-pulse 3.2s ease-in-out infinite;
+  }
+  @keyframes line-pulse {
+    0% {
+      transform: translateX(-4px);
+      opacity: 0;
+    }
+    8% {
+      opacity: 1;
+    }
+    45% {
+      transform: translateX(30px);
+      opacity: 1;
+    }
+    55%,
+    100% {
+      transform: translateX(30px);
+      opacity: 0;
+    }
+  }
+
+  /* ボタンの光沢 */
+  .cta-shine {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .cta-shine::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.35) 50%, transparent 70%);
+    transform: translateX(-120%);
+    animation: shine 4s ease-in-out 1.5s infinite;
+  }
+  @keyframes shine {
+    0%,
+    60% {
+      transform: translateX(-120%);
+    }
+    100% {
+      transform: translateX(120%);
+    }
+  }
+
+  /* スクロール時のフェードイン */
+  .motion-ready [data-reveal] {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+      opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .motion-ready [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    span.h-px.w-8.bg-gold::after {
+      display: none;
+    }
+    .hero-reveal,
+    .float-main,
+    .float-card,
+    .float-system,
+    .dashboard-bar,
+    .cta-shine::after {
+      animation: none;
+    }
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  /* 制作の流れページのタイムライン */
+  .flow-item {
+    position: relative;
+    padding-left: 2.25rem;
+    padding-bottom: 2.5rem;
+  }
+  .flow-item::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.45rem;
+    width: 14px;
+    height: 14px;
+    border-radius: 9999px;
+    border: 2px solid var(--color-zinc-300);
+    background: var(--color-white);
+  }
+  .flow-item.is-client::before {
+    border-color: var(--color-brand);
+    background: var(--color-brand);
+  }
+  .flow-item:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 6px;
+    top: 1.6rem;
+    bottom: 0.25rem;
+    width: 2px;
+    background: var(--color-zinc-200);
+  }

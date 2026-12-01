@@ -1,0 +1,13 @@
+{
+  "name": "smz-homepage",
+  "private": true,
+  "description": "しみずWeb制作所のホームページ。CSS は Tailwind CSS で書き出す（npm run build:css）",
+  "scripts": {
+    "build:css": "tailwindcss -i css/src/index.css -o css/index.css --minify && tailwindcss -i css/src/flow.css -o css/flow.css --minify && tailwindcss -i css/src/system.css -o css/system.css --minify && tailwindcss -i css/src/works.css -o css/works.css --minify",
+    "watch:css": "tailwindcss -i css/src/index.css -o css/index.css --watch"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.1.11",
+    "tailwindcss": "4.1.11"
+  }
+}

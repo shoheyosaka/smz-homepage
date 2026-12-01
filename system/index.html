@@ -15,7 +15,11 @@
     <meta property="og:title" content="業務効率化・システム開発｜大阪の個人事業主・小さなお店向け｜しみずWeb制作所" />
     <meta property="og:description" content="大阪を中心に、個人事業主や小さなお店の予約・顧客管理、請求書づくりや売上集計など、紙やExcelで行っている管理をひとつにまとめる専用ツールを作ります。" />
     <meta property="og:url" content="https://shimizuweb.com/system/" />
-    <meta property="og:image" content="https://shimizuweb.com/shimizu-logo.jpeg" />
+    <meta property="og:image" content="https://shimizuweb.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="しみずWeb制作所｜ちょうどいいを「つくる」。" />
+    <meta name="twitter:image" content="https://shimizuweb.com/og-image.jpg" />
     <meta property="og:locale" content="ja_JP" />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json">
@@ -41,215 +45,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700&family=Zen+Maru+Gothic:wght@500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700&family=Shippori+Mincho:wght@400;500&family=Zen+Maru+Gothic:wght@500;700&display=swap"
       rel="stylesheet"
     />
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.11"></script>
-    <style type="text/tailwindcss">
-      @theme {
-        --color-brand: #439ce4;
-        --color-gold: #c9a96e; /* 差し色（シャンパンゴールド） */
-        --font-sans: "Noto Sans JP", ui-sans-serif, system-ui, sans-serif;
-        --font-brand: "Zen Maru Gothic", "Noto Sans JP", sans-serif;
-      }
-
-      html {
-        scroll-behavior: smooth;
-        scroll-padding-top: 4.5rem;
-      }
-
-      summary::-webkit-details-marker {
-        display: none;
-      }
-
-      /* ヒーローの段階表示 */
-      @keyframes hero-in {
-        from {
-          opacity: 0;
-          transform: translateY(16px);
-        }
-        to {
-          opacity: 1;
-          transform: none;
-        }
-      }
-      .hero-reveal {
-        animation: hero-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
-      }
-      .hero-reveal-1 {
-        animation-delay: 0.05s;
-      }
-      .hero-reveal-2 {
-        animation-delay: 0.15s;
-      }
-      .hero-reveal-3 {
-        animation-delay: 0.25s;
-      }
-      .hero-reveal-4 {
-        animation-delay: 0.35s;
-      }
-      .hero-reveal-5 {
-        animation-delay: 0.45s;
-      }
-
-      /* ヒーローのモックアップがふわっと浮く */
-      @keyframes float {
-        0%,
-        100% {
-          transform: translateY(0);
-        }
-        50% {
-          transform: translateY(-8px);
-        }
-      }
-      .float-main {
-        animation: float 7s ease-in-out infinite;
-      }
-      .float-card {
-        animation: float 6s ease-in-out 0.8s infinite;
-      }
-      .float-system {
-        animation: float 6.5s ease-in-out 1.6s infinite;
-      }
-
-      @keyframes bar-grow {
-        from {
-          transform: scaleY(0);
-        }
-        to {
-          transform: scaleY(1);
-        }
-      }
-      .dashboard-bar {
-        transform-origin: bottom;
-        animation: bar-grow 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
-      }
-
-      /* 見出しの左の線を、光の粒が見出しに向かって流れる */
-      span.h-px.w-8.bg-gold {
-        position: relative;
-      }
-      span.h-px.w-8.bg-gold::after {
-        content: "";
-        position: absolute;
-        top: 50%;
-        left: 0;
-        width: 5px;
-        height: 5px;
-        margin-top: -2.5px;
-        border-radius: 9999px;
-        background: var(--color-brand);
-        box-shadow:
-          0 0 6px 2px rgb(67 156 228 / 0.55),
-          -8px 0 6px -2px rgb(67 156 228 / 0.35);
-        opacity: 0;
-        animation: line-pulse 3.2s ease-in-out infinite;
-      }
-      @keyframes line-pulse {
-        0% {
-          transform: translateX(-4px);
-          opacity: 0;
-        }
-        8% {
-          opacity: 1;
-        }
-        45% {
-          transform: translateX(30px);
-          opacity: 1;
-        }
-        55%,
-        100% {
-          transform: translateX(30px);
-          opacity: 0;
-        }
-      }
-
-      /* ボタンの光沢 */
-      .cta-shine {
-        position: relative;
-        overflow: hidden;
-        isolation: isolate;
-      }
-      .cta-shine::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        z-index: -1;
-        background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.35) 50%, transparent 70%);
-        transform: translateX(-120%);
-        animation: shine 4s ease-in-out 1.5s infinite;
-      }
-      @keyframes shine {
-        0%,
-        60% {
-          transform: translateX(-120%);
-        }
-        100% {
-          transform: translateX(120%);
-        }
-      }
-
-      /* スクロール時のフェードイン */
-      .motion-ready [data-reveal] {
-        opacity: 0;
-        transform: translateY(24px);
-        transition:
-          opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
-          transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-      }
-      .motion-ready [data-reveal].is-visible {
-        opacity: 1;
-        transform: none;
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        span.h-px.w-8.bg-gold::after {
-          display: none;
-        }
-        .hero-reveal,
-        .float-main,
-        .float-card,
-        .float-system,
-        .dashboard-bar,
-        .cta-shine::after {
-          animation: none;
-        }
-        html {
-          scroll-behavior: auto;
-        }
-      }
-
-      /* 制作の流れページのタイムライン */
-      .flow-item {
-        position: relative;
-        padding-left: 2.25rem;
-        padding-bottom: 2.5rem;
-      }
-      .flow-item::before {
-        content: "";
-        position: absolute;
-        left: 0;
-        top: 0.45rem;
-        width: 14px;
-        height: 14px;
-        border-radius: 9999px;
-        border: 2px solid var(--color-zinc-300);
-        background: var(--color-white);
-      }
-      .flow-item.is-client::before {
-        border-color: var(--color-brand);
-        background: var(--color-brand);
-      }
-      .flow-item:not(:last-child)::after {
-        content: "";
-        position: absolute;
-        left: 6px;
-        top: 1.6rem;
-        bottom: 0.25rem;
-        width: 2px;
-        background: var(--color-zinc-200);
-      }
-    </style>
+    <link rel="stylesheet" href="/css/system.css" />
   </head>
   <body class="bg-white font-sans antialiased">
     <div class="min-h-screen bg-white text-[#666666]">
@@ -353,6 +152,10 @@
           <div class="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,#e4e4e7_1px,transparent_1px),linear-gradient(to_bottom,#e4e4e7_1px,transparent_1px)] bg-[size:64px_64px] opacity-35"></div>
           <canvas data-grid-particles data-cell="64" data-center-x="82%" data-center-y="55%" data-count="10" data-radius="0.35" class="grid-particles pointer-events-none absolute inset-0 size-full" aria-hidden="true"></canvas>
           <div class="relative mx-auto max-w-4xl px-5 py-14 lg:px-8 lg:py-20">
+            <div class="hero-reveal hero-reveal-1 pointer-events-none absolute top-6 right-5 text-right font-mono text-[9px] leading-[1.8] tracking-[0.18em] text-zinc-400 sm:text-[10px] sm:tracking-[0.3em] lg:right-8" aria-hidden="true">
+              <p>WEB / DESIGN / SYSTEM</p>
+              <p class="mt-2 inline-block border-r border-gold pr-3">DESIGN FOR<br />SMALL BUSINESS</p>
+            </div>
             <nav class="hero-reveal hero-reveal-1 mb-8 flex items-center gap-2 text-xs text-zinc-500" aria-label="パンくずリスト">
               <a href="/" class="transition hover:text-brand">トップ</a>
               <span class="text-zinc-300">/</span>
@@ -363,7 +166,7 @@
             <div class="hero-reveal hero-reveal-1 mb-5 flex items-center gap-3 text-xs font-semibold tracking-[0.18em] text-brand">
               <span class="h-px w-8 bg-gold"></span><span>BUSINESS TOOLS</span>
             </div>
-            <h1 class="hero-reveal hero-reveal-2 text-[clamp(1.9rem,6vw,3.25rem)] leading-[1.25] font-semibold tracking-[-0.05em]">
+            <h1 class="hero-reveal hero-reveal-2 font-serif text-[clamp(2.3rem,8vw,4.25rem)] leading-[1.2] font-normal tracking-[-0.03em] [font-feature-settings:'palt']">
               <span class="block">あなたのお仕事専用の、</span>
               <span class="block text-brand">ちょうどいい業務ツール。</span>
             </h1>
@@ -385,7 +188,7 @@
           <div class="mx-auto max-w-4xl px-5 lg:px-8">
             <div data-reveal>
               <div class="mb-5 flex items-center gap-3 text-xs font-semibold tracking-[0.18em] text-brand"><span class="h-px w-8 bg-gold"></span><span>PROBLEMS</span></div>
-              <h2 class="text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">こんなお悩み、ありませんか？</h2>
+              <h2 class="[font-feature-settings:'palt'] text-3xl font-serif font-medium tracking-[-0.02em] sm:text-[2.6rem]">こんなお悩み、ありませんか？</h2>
             </div>
             <ul data-reveal class="mt-10 grid gap-3 sm:grid-cols-2">
               <li class="flex gap-4 rounded-xl border border-zinc-200 bg-white p-5">
@@ -421,7 +224,7 @@
           <div class="mx-auto max-w-4xl px-5 lg:px-8">
             <div data-reveal>
               <div class="mb-5 flex items-center gap-3 text-xs font-semibold tracking-[0.18em] text-brand"><span class="h-px w-8 bg-gold"></span><span>BEFORE / AFTER</span></div>
-              <h2 class="text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">バラバラの管理を、ひとつに。</h2>
+              <h2 class="[font-feature-settings:'palt'] text-3xl font-serif font-medium tracking-[-0.02em] sm:text-[2.6rem]">バラバラの管理を、ひとつに。</h2>
               <p class="mt-5 text-base leading-8 text-zinc-600">今お使いの紙やExcelのやり方をもとに、必要な情報だけを1つの画面にまとめます。</p>
             </div>
             <div data-reveal class="mt-10 grid items-stretch gap-4 md:grid-cols-[1fr_auto_1fr]">
@@ -457,7 +260,7 @@
           <div class="mx-auto max-w-4xl px-5 lg:px-8">
             <div data-reveal>
               <div class="mb-5 flex items-center gap-3 text-xs font-semibold tracking-[0.18em] text-brand"><span class="h-px w-8 bg-gold"></span><span>EXAMPLES</span></div>
-              <h2 class="text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">たとえば、こんなツールが作れます</h2>
+              <h2 class="[font-feature-settings:'palt'] text-3xl font-serif font-medium tracking-[-0.02em] sm:text-[2.6rem]">たとえば、こんなツールが作れます</h2>
               <p class="mt-5 text-base leading-8 text-zinc-600">業種ごとの一例です。実際には、お客様のお仕事の進め方に合わせて、必要な機能だけを組み合わせます。</p>
             </div>
             <div data-reveal class="mt-10 grid gap-4">
@@ -521,11 +324,11 @@
                     <ul class="mt-2 grid gap-1.5 text-sm text-zinc-700">
                       <li class="flex items-start gap-2"><span class="mt-2 size-1 shrink-0 rounded-full bg-brand"></span>入力した売上から請求書・見積書を作成</li>
                       <li class="flex items-start gap-2"><span class="mt-2 size-1 shrink-0 rounded-full bg-brand"></span>給与・経費の計算と月別の集計</li>
-                      <li class="flex items-start gap-2"><span class="mt-2 size-1 shrink-0 rounded-full bg-brand"></span>今あるExcel・スプレッドシートの自動化</li>
+                      <li class="flex items-start gap-2"><span class="mt-2 size-1 shrink-0 rounded-full bg-brand"></span>今あるExcel・スプレッドシート自動化</li>
                     </ul>
                   </div>
                 </div>
-                <a href="/#works" class="group mt-6 flex w-fit items-center gap-2 text-xs font-semibold text-brand">
+                <a href="/works/#payroll" class="group mt-6 flex w-fit items-center gap-2 text-xs font-semibold text-brand">
                   制作実績「個人事業主向け 給与・請求管理システム」を見る
                   <svg aria-hidden="true" class="size-4 transition group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-5-5 5 5-5 5"></path></svg>
                 </a>
@@ -540,7 +343,7 @@
           <div class="mx-auto max-w-4xl px-5 lg:px-8">
             <div data-reveal>
               <div class="mb-5 flex items-center gap-3 text-xs font-semibold tracking-[0.18em] text-brand"><span class="h-px w-8 bg-gold"></span><span>FEATURES</span></div>
-              <h2 class="text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">小さなお仕事のための、専用ツールづくり</h2>
+              <h2 class="[font-feature-settings:'palt'] text-3xl font-serif font-medium tracking-[-0.02em] sm:text-[2.6rem]">小さなお仕事のための、専用ツールづくり</h2>
             </div>
             <div data-reveal class="mt-10 grid border-t border-zinc-300 md:grid-cols-2">
               <div class="border-b border-zinc-300 py-7 md:border-r md:p-7">
@@ -568,7 +371,7 @@
           <div class="mx-auto max-w-4xl px-5 lg:px-8">
             <div data-reveal>
               <div class="mb-5 flex items-center gap-3 text-xs font-semibold tracking-[0.18em] text-brand"><span class="h-px w-8 bg-gold"></span><span>SCOPE</span></div>
-              <h2 class="text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">対応できる規模について</h2>
+              <h2 class="[font-feature-settings:'palt'] text-3xl font-serif font-medium tracking-[-0.02em] sm:text-[2.6rem]">対応できる規模について</h2>
               <p class="mt-5 text-base leading-8 text-zinc-600">小さなお店や個人事業主、数名〜十数名ほどのチームで使う、小〜中規模のツールを専門にしています。</p>
             </div>
             <div data-reveal class="mt-10 grid gap-4 md:grid-cols-2">
@@ -603,7 +406,7 @@
           <div class="mx-auto max-w-4xl px-5 lg:px-8">
             <div data-reveal>
               <div class="mb-5 flex items-center gap-3 text-xs font-semibold tracking-[0.18em] text-brand"><span class="h-px w-8 bg-gold"></span><span>FLOW</span></div>
-              <h2 class="text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">ご依頼の流れ</h2>
+              <h2 class="[font-feature-settings:'palt'] text-3xl font-serif font-medium tracking-[-0.02em] sm:text-[2.6rem]">ご依頼の流れ</h2>
               <p class="mt-5 text-base leading-8 text-zinc-600">お客様にお願いする作業がある工程には、青い印を付けています。</p>
             </div>
             <ol class="flow mt-10">
@@ -674,15 +477,15 @@
           <div class="mx-auto max-w-4xl px-5 lg:px-8">
             <div data-reveal>
               <div class="mb-5 flex items-center gap-3 text-xs font-semibold tracking-[0.18em] text-brand"><span class="h-px w-8 bg-gold"></span><span>PRICE GUIDE</span></div>
-              <h2 class="text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">料金の目安</h2>
+              <h2 class="[font-feature-settings:'palt'] text-3xl font-serif font-medium tracking-[-0.02em] sm:text-[2.6rem]">料金の目安</h2>
             </div>
             <div data-reveal class="mt-10 overflow-hidden rounded-2xl border border-zinc-200">
               <div class="flex items-center justify-between border-b border-zinc-200 px-6 py-4">
-                <span class="text-sm text-zinc-600">業務自動化（Excel・スプレッドシートの自動化など）</span>
+                <span class="text-sm text-zinc-600">業務自動化（Excel・スプレッドシート自動化など）</span>
                 <span class="font-mono text-sm font-semibold whitespace-nowrap">15万円〜</span>
               </div>
               <div class="flex items-center justify-between px-6 py-4">
-                <span class="text-sm text-zinc-600">小規模Webアプリ（予約・顧客管理など）</span>
+                <span class="text-sm text-zinc-600">業務管理Webアプリ（予約・顧客管理など）</span>
                 <span class="font-mono text-sm font-semibold whitespace-nowrap">30万円〜</span>
               </div>
             </div>
@@ -704,7 +507,7 @@
           <div class="mx-auto max-w-4xl px-5 lg:px-8">
             <div data-reveal>
               <div class="mb-5 flex items-center gap-3 text-xs font-semibold tracking-[0.18em] text-brand"><span class="h-px w-8 bg-gold"></span><span>FAQ</span></div>
-              <h2 class="text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">よくある質問</h2>
+              <h2 class="[font-feature-settings:'palt'] text-3xl font-serif font-medium tracking-[-0.02em] sm:text-[2.6rem]">よくある質問</h2>
             </div>
             <div data-reveal class="mt-10 divide-y divide-zinc-300 border-y border-zinc-300">
               <details class="group py-1">
@@ -754,7 +557,7 @@
               <div class="mx-auto mb-7 flex w-fit items-center gap-3 text-xs font-semibold tracking-[0.18em] text-brand">
                 <span class="h-px w-8 bg-gold"></span><span>CONTACT</span>
               </div>
-              <h2 class="text-3xl leading-tight font-semibold tracking-[-0.045em] sm:text-4xl">その作業、もっと楽にできるかもしれません。</h2>
+              <h2 class="[font-feature-settings:'palt'] text-3xl leading-tight font-serif font-medium tracking-[-0.02em] sm:text-[2.6rem]">その作業、もっと楽にできるかもしれません。</h2>
               <p class="mx-auto mt-6 max-w-2xl text-sm leading-8 text-zinc-700 sm:text-base">「この作業が面倒」というお困りごとからで大丈夫です。今のやり方をお聞きして、ちょうどいい方法をご提案します。</p>
               <div class="mt-10 flex flex-wrap justify-center gap-3">
                 <a href="https://forms.gle/LRZBeRYDgYt1CrgJ7" target="_blank" rel="noopener noreferrer" class="cta-shine group flex w-fit items-center gap-4 rounded-full bg-brand px-7 py-4 text-sm font-semibold text-white shadow-lg shadow-brand/20 transition hover:bg-brand/85">

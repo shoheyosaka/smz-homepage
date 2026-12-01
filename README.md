@@ -14,10 +14,16 @@
 │   └── index.html                      # Web制作の流れ（/flow）
 ├── system/
 │   └── index.html                      # 業務効率化・システム開発（/system）
+├── works/
+│   └── index.html                      # 制作実績の一覧（/works）。トップには3件だけ表示
 ├── grid-particles.js                   # 方眼の罫線を光の粒が走るアニメーション（全ページ共通）
+├── menu.js                             # ハンバーガーメニューの開閉（全ページ共通）
 ├── shimizu-logo.jpeg                   # ロゴ・ファビコン
-├── aircon-house-cleaning-work.png      # 制作実績のサムネイル
+├── aircon-house-cleaning-pc.jpg        # 制作実績のPC表示
 ├── payroll-invoice-system-work.png     # 制作実績のサムネイル
+├── aircon-house-cleaning-sp.jpg        # 制作実績のスマホ表示
+├── saigo-pc.jpg / saigo-sp.jpg         # 制作実績（SAIGO）のPC・スマホ表示
+├── bubbosu-pc.jpg / bubbosu-sp.jpg     # 制作実績（ブッボス）のPC・スマホ表示
 └── README.md
 ```
 
@@ -59,7 +65,8 @@ python3 -m http.server 5500
 | キャッチコピー | `ちょうどいいWeb制作` |
 | お悩みリスト | `こんなお悩み` |
 | サービス内容 | `id="services"` |
-| 制作実績 | `id="works"` |
+| 制作実績（トップの3件） | `id="works"` |
+| 制作実績（全件） | `works/index.html` を開く |
 | 料金 | `id="price"` |
 | よくある質問 | `よくある質問` |
 | プロフィール | `id="about"` |

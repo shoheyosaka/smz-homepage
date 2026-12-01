@@ -48,6 +48,7 @@
     <style type="text/tailwindcss">
       @theme {
         --color-brand: #439ce4;
+        --color-gold: #c9a96e; /* 差し色（シャンパンゴールド） */
         --font-sans: "Noto Sans JP", ui-sans-serif, system-ui, sans-serif;
         --font-brand: "Zen Maru Gothic", "Noto Sans JP", sans-serif;
       }
@@ -125,10 +126,10 @@
       }
 
       /* 見出しの左の線を、光の粒が見出しに向かって流れる */
-      span.h-px.w-8.bg-brand {
+      span.h-px.w-8.bg-gold {
         position: relative;
       }
-      span.h-px.w-8.bg-brand::after {
+      span.h-px.w-8.bg-gold::after {
         content: "";
         position: absolute;
         top: 50%;
@@ -202,7 +203,7 @@
       }
 
       @media (prefers-reduced-motion: reduce) {
-        span.h-px.w-8.bg-brand::after {
+        span.h-px.w-8.bg-gold::after {
           display: none;
         }
         .hero-reveal,
@@ -260,23 +261,91 @@
             </span>
             <span class="font-brand text-[15px] font-medium tracking-[0.04em]">しみずWeb制作所</span>
           </a>
-          <nav class="hidden items-center gap-7 text-xs font-medium text-zinc-600 md:flex">
-            <a class="transition hover:text-brand" href="/#services">サービス</a>
-            <a class="transition hover:text-brand" href="/#works">制作実績</a>
-            <a class="transition hover:text-brand" href="/#price">料金</a>
-            <a class="transition hover:text-brand" href="/#about">私たちについて</a>
-          </nav>
-          <a
-            href="/#contact"
-            class="group flex items-center gap-2 rounded-full bg-brand px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-brand/85"
+          <button
+            type="button"
+            data-menu-button
+            aria-controls="site-menu"
+            aria-expanded="false"
+            aria-label="メニューを開く"
+            class="group flex shrink-0 items-center gap-3 py-2 pl-2 text-[#666666] transition hover:text-brand"
           >
-            相談する
-            <svg aria-hidden="true" class="size-4 transition group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M5 12h14m-5-5 5 5-5 5"></path>
-            </svg>
-          </a>
+            <span data-menu-label class="font-mono text-[10px] font-semibold tracking-[0.22em]">MENU</span>
+            <span class="menu-icon relative block h-4 w-7">
+              <span class="menu-line menu-line-1"></span>
+              <span class="menu-line menu-line-2"></span>
+            </span>
+          </button>
         </div>
       </header>
+      <!-- ハンバーガーメニュー（開閉は /menu.js） -->
+      <div id="site-menu" class="site-menu invisible fixed inset-0 z-40 overflow-y-auto bg-white" aria-hidden="true">
+        <div class="pointer-events-none absolute -top-40 -right-40 size-[36rem] rounded-full bg-brand/10 blur-3xl" aria-hidden="true"></div>
+        <div class="relative mx-auto grid min-h-full max-w-7xl gap-12 px-5 pt-28 pb-12 lg:grid-cols-[1.4fr_0.6fr] lg:gap-20 lg:px-8 lg:pt-36">
+          <nav aria-label="メニュー">
+            <p data-menu-item class="mb-4 font-mono text-[10px] font-semibold tracking-[0.2em] text-gold" style="--i: 0">MENU</p>
+            <ul class="border-t border-zinc-200">
+              <li data-menu-item style="--i: 0">
+                <a href="/#services" class="group flex items-baseline gap-4 border-b border-zinc-200 py-4 sm:gap-6 sm:py-5">
+                  <span class="w-6 font-mono text-[10px] text-gold font-semibold transition group-hover:text-brand">01</span>
+                  <span class="text-2xl font-semibold tracking-[-0.03em] text-[#666666] transition group-hover:translate-x-1 group-hover:text-brand sm:text-4xl">サービス</span>
+                  <span class="ml-auto hidden font-mono text-[10px] tracking-[0.2em] text-zinc-300 sm:inline">SERVICES</span>
+                </a>
+              </li>
+              <li data-menu-item style="--i: 1">
+                <a href="/works/" class="group flex items-baseline gap-4 border-b border-zinc-200 py-4 sm:gap-6 sm:py-5">
+                  <span class="w-6 font-mono text-[10px] text-gold font-semibold transition group-hover:text-brand">02</span>
+                  <span class="text-2xl font-semibold tracking-[-0.03em] text-[#666666] transition group-hover:translate-x-1 group-hover:text-brand sm:text-4xl">制作実績</span>
+                  <span class="ml-auto hidden font-mono text-[10px] tracking-[0.2em] text-zinc-300 sm:inline">WORKS</span>
+                </a>
+              </li>
+              <li data-menu-item style="--i: 2">
+                <a href="/#price" class="group flex items-baseline gap-4 border-b border-zinc-200 py-4 sm:gap-6 sm:py-5">
+                  <span class="w-6 font-mono text-[10px] text-gold font-semibold transition group-hover:text-brand">03</span>
+                  <span class="text-2xl font-semibold tracking-[-0.03em] text-[#666666] transition group-hover:translate-x-1 group-hover:text-brand sm:text-4xl">料金</span>
+                  <span class="ml-auto hidden font-mono text-[10px] tracking-[0.2em] text-zinc-300 sm:inline">PRICE</span>
+                </a>
+              </li>
+              <li data-menu-item style="--i: 3">
+                <a href="/#about" class="group flex items-baseline gap-4 border-b border-zinc-200 py-4 sm:gap-6 sm:py-5">
+                  <span class="w-6 font-mono text-[10px] text-gold font-semibold transition group-hover:text-brand">04</span>
+                  <span class="text-2xl font-semibold tracking-[-0.03em] text-[#666666] transition group-hover:translate-x-1 group-hover:text-brand sm:text-4xl">プロフィール</span>
+                  <span class="ml-auto hidden font-mono text-[10px] tracking-[0.2em] text-zinc-300 sm:inline">PROFILE</span>
+                </a>
+              </li>
+              <li data-menu-item style="--i: 4">
+                <a href="/flow/" class="group flex items-baseline gap-4 border-b border-zinc-200 py-4 sm:gap-6 sm:py-5">
+                  <span class="w-6 font-mono text-[10px] text-gold font-semibold transition group-hover:text-brand">05</span>
+                  <span class="text-2xl font-semibold tracking-[-0.03em] text-[#666666] transition group-hover:translate-x-1 group-hover:text-brand sm:text-4xl">Web制作の流れ</span>
+                  <span class="ml-auto hidden font-mono text-[10px] tracking-[0.2em] text-zinc-300 sm:inline">FLOW</span>
+                </a>
+              </li>
+              <li data-menu-item style="--i: 5">
+                <a href="/system/" class="group flex items-baseline gap-4 border-b border-zinc-200 py-4 sm:gap-6 sm:py-5">
+                  <span class="w-6 font-mono text-[10px] text-gold font-semibold transition group-hover:text-brand">06</span>
+                  <span class="text-2xl font-semibold tracking-[-0.03em] text-[#666666] transition group-hover:translate-x-1 group-hover:text-brand sm:text-4xl">業務効率化・システム開発</span>
+                  <span class="ml-auto hidden font-mono text-[10px] tracking-[0.2em] text-zinc-300 sm:inline">SYSTEM</span>
+                </a>
+              </li>
+              <li data-menu-item style="--i: 6">
+                <a href="/#contact" class="group flex items-baseline gap-4 border-b border-zinc-200 py-4 sm:gap-6 sm:py-5">
+                  <span class="w-6 font-mono text-[10px] text-gold font-semibold transition group-hover:text-brand">07</span>
+                  <span class="text-2xl font-semibold tracking-[-0.03em] text-[#666666] transition group-hover:translate-x-1 group-hover:text-brand sm:text-4xl">お問い合わせ</span>
+                  <span class="ml-auto hidden font-mono text-[10px] tracking-[0.2em] text-zinc-300 sm:inline">CONTACT</span>
+                </a>
+              </li>
+            </ul>
+          </nav>
+          <div data-menu-item class="self-end lg:pb-5" style="--i: 7">
+            <p class="text-lg font-semibold tracking-[-0.02em] text-[#666666]">まずはお気軽にご相談ください。</p>
+            <p class="mt-3 text-sm leading-7 text-zinc-600">ホームページ、業務効率化など、どんなことでも大丈夫です。</p>
+            <a href="https://forms.gle/LRZBeRYDgYt1CrgJ7" target="_blank" rel="noopener noreferrer" class="cta-shine group mt-6 flex w-fit items-center gap-3 rounded-full bg-brand px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-brand/85">
+              相談・見積もりを依頼する
+              <svg aria-hidden="true" class="size-4 transition group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-5-5 5 5-5 5"></path></svg>
+            </a>
+            <p class="mt-8 text-xs text-zinc-400">大阪を中心に、個人事業主・小さなお店のWeb制作と業務効率化</p>
+          </div>
+        </div>
+      </div>
 
       <main id="top">
         <!-- ページ見出し -->
@@ -292,7 +361,7 @@
               <span class="text-[#666666]">Web制作の流れ</span>
             </nav>
             <div class="hero-reveal hero-reveal-1 mb-5 flex items-center gap-3 text-xs font-semibold tracking-[0.18em] text-brand">
-              <span class="h-px w-8 bg-brand"></span><span>WEB PRODUCTION FLOW</span>
+              <span class="h-px w-8 bg-gold"></span><span>WEB PRODUCTION FLOW</span>
             </div>
             <h1 class="hero-reveal hero-reveal-2 text-[clamp(1.9rem,6vw,3.25rem)] leading-[1.2] font-semibold tracking-[-0.05em]">
               ホームページ制作の流れ
@@ -307,22 +376,22 @@
 
             <div class="hero-reveal hero-reveal-4 mt-10 grid max-w-4xl grid-cols-2 gap-2 md:grid-cols-4">
               <a href="#prepare" class="group rounded-xl border border-zinc-200 bg-white/80 p-4 transition hover:border-brand/40">
-                <span class="font-mono text-[10px] tracking-widest text-zinc-400">STEP 01</span>
+                <span class="font-mono text-[10px] tracking-widest text-gold font-semibold">STEP 01</span>
                 <span class="mt-1 block text-sm font-semibold text-[#666666] group-hover:text-brand">準備</span>
                 <span class="mt-1 block text-[11px] leading-5 text-zinc-500">相談・見積もり・素材</span>
               </a>
               <a href="#make" class="group rounded-xl border border-zinc-200 bg-white/80 p-4 transition hover:border-brand/40">
-                <span class="font-mono text-[10px] tracking-widest text-zinc-400">STEP 02</span>
+                <span class="font-mono text-[10px] tracking-widest text-gold font-semibold">STEP 02</span>
                 <span class="mt-1 block text-sm font-semibold text-[#666666] group-hover:text-brand">制作</span>
                 <span class="mt-1 block text-[11px] leading-5 text-zinc-500">デザイン・確認・修正</span>
               </a>
               <a href="#launch" class="group rounded-xl border border-zinc-200 bg-white/80 p-4 transition hover:border-brand/40">
-                <span class="font-mono text-[10px] tracking-widest text-zinc-400">STEP 03</span>
+                <span class="font-mono text-[10px] tracking-widest text-gold font-semibold">STEP 03</span>
                 <span class="mt-1 block text-sm font-semibold text-[#666666] group-hover:text-brand">公開</span>
                 <span class="mt-1 block text-[11px] leading-5 text-zinc-500">ドメイン・公開設定</span>
               </a>
               <a href="#after" class="group rounded-xl border border-zinc-200 bg-white/80 p-4 transition hover:border-brand/40">
-                <span class="font-mono text-[10px] tracking-widest text-zinc-400">STEP 04</span>
+                <span class="font-mono text-[10px] tracking-widest text-gold font-semibold">STEP 04</span>
                 <span class="mt-1 block text-sm font-semibold text-[#666666] group-hover:text-brand">公開後</span>
                 <span class="mt-1 block text-[11px] leading-5 text-zinc-500">更新・お知らせ</span>
               </a>
@@ -335,7 +404,7 @@
           <div class="mx-auto max-w-4xl px-5 lg:px-8">
             <div data-reveal class="flex flex-wrap items-end justify-between gap-4 border-b border-zinc-300 pb-5">
               <div>
-                <div class="mb-4 flex items-center gap-3 text-xs font-semibold tracking-[0.18em] text-brand"><span class="h-px w-8 bg-brand"></span><span>STEP 01</span></div>
+                <div class="mb-4 flex items-center gap-3 text-xs font-semibold tracking-[0.18em] text-brand"><span class="h-px w-8 bg-gold"></span><span>STEP 01</span></div>
                 <h2 class="text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">準備</h2>
               </div>
               <span class="rounded-full border border-zinc-300 px-4 py-1.5 text-xs text-zinc-500">目安 1〜2週間</span>
@@ -406,7 +475,7 @@
                 <div class="mt-6 rounded-xl border border-zinc-300 bg-zinc-50 px-5 py-4">
                   <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
                     <p class="text-sm font-semibold text-[#666666]">素材と料金について</p>
-                    <span class="font-mono text-[9px] tracking-widest text-zinc-400">PLEASE NOTE</span>
+                    <span class="font-mono text-[9px] tracking-widest text-gold font-semibold">PLEASE NOTE</span>
                   </div>
                   <ul class="mt-3 grid gap-3 text-sm leading-7 text-zinc-700">
                     <li class="flex items-start gap-2">
@@ -429,7 +498,7 @@
           <div class="mx-auto max-w-4xl px-5 lg:px-8">
             <div data-reveal class="flex flex-wrap items-end justify-between gap-4 border-b border-zinc-300 pb-5">
               <div>
-                <div class="mb-4 flex items-center gap-3 text-xs font-semibold tracking-[0.18em] text-brand"><span class="h-px w-8 bg-brand"></span><span>STEP 02</span></div>
+                <div class="mb-4 flex items-center gap-3 text-xs font-semibold tracking-[0.18em] text-brand"><span class="h-px w-8 bg-gold"></span><span>STEP 02</span></div>
                 <h2 class="text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">制作</h2>
               </div>
               <span class="rounded-full border border-zinc-300 bg-white px-4 py-1.5 text-xs text-zinc-500">目安 2〜4週間（オプションにより変動）</span>
@@ -507,7 +576,7 @@
           <div class="mx-auto max-w-4xl px-5 lg:px-8">
             <div data-reveal class="flex flex-wrap items-end justify-between gap-4 border-b border-zinc-300 pb-5">
               <div>
-                <div class="mb-4 flex items-center gap-3 text-xs font-semibold tracking-[0.18em] text-brand"><span class="h-px w-8 bg-brand"></span><span>STEP 03</span></div>
+                <div class="mb-4 flex items-center gap-3 text-xs font-semibold tracking-[0.18em] text-brand"><span class="h-px w-8 bg-gold"></span><span>STEP 03</span></div>
                 <h2 class="text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">公開</h2>
               </div>
               <span class="rounded-full border border-zinc-300 px-4 py-1.5 text-xs text-zinc-500">目安 1〜3日</span>
@@ -547,7 +616,7 @@
           <div class="mx-auto max-w-4xl px-5 lg:px-8">
             <div data-reveal class="flex flex-wrap items-end justify-between gap-4 border-b border-zinc-300 pb-5">
               <div>
-                <div class="mb-4 flex items-center gap-3 text-xs font-semibold tracking-[0.18em] text-brand"><span class="h-px w-8 bg-brand"></span><span>STEP 04</span></div>
+                <div class="mb-4 flex items-center gap-3 text-xs font-semibold tracking-[0.18em] text-brand"><span class="h-px w-8 bg-gold"></span><span>STEP 04</span></div>
                 <h2 class="text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">公開後</h2>
               </div>
             </div>
@@ -576,7 +645,7 @@
         <section class="py-20 lg:py-28">
           <div class="mx-auto max-w-4xl px-5 lg:px-8">
             <div data-reveal>
-              <div class="mb-5 flex items-center gap-3 text-xs font-semibold tracking-[0.18em] text-brand"><span class="h-px w-8 bg-brand"></span><span>SCHEDULE</span></div>
+              <div class="mb-5 flex items-center gap-3 text-xs font-semibold tracking-[0.18em] text-brand"><span class="h-px w-8 bg-gold"></span><span>SCHEDULE</span></div>
               <h2 class="text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">期間の目安</h2>
             </div>
             <div data-reveal class="mt-10 overflow-x-auto rounded-2xl border border-zinc-200">
@@ -604,7 +673,7 @@
             <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,#439CE4_1px,transparent_1px)] bg-[size:24px_24px] opacity-[0.16]"></div>
             <div class="relative mx-auto max-w-3xl">
               <div class="mx-auto mb-7 flex w-fit items-center gap-3 text-xs font-semibold tracking-[0.18em] text-brand">
-                <span class="h-px w-8 bg-brand"></span><span>CONTACT</span>
+                <span class="h-px w-8 bg-gold"></span><span>CONTACT</span>
               </div>
               <h2 class="text-3xl leading-tight font-semibold tracking-[-0.045em] sm:text-4xl">まずはお気軽にご相談ください。</h2>
               <p class="mx-auto mt-6 max-w-2xl text-sm leading-8 text-zinc-700 sm:text-base">まだ内容が決まっていなくても大丈夫です。目的やご予算に合わせた進め方をご提案します。</p>
@@ -630,7 +699,7 @@
           </a>
           <div class="sm:text-right">
             <p class="text-xs text-zinc-500">大阪を中心に、個人事業主・小さなお店のWeb制作と業務効率化</p>
-            <p class="mt-1 text-[10px] tracking-wider text-zinc-400">© 2025 しみずWEB制作所. ALL RIGHTS RESERVED.</p>
+            <p class="mt-1 text-[10px] tracking-wider text-zinc-400">© 2026 しみずWEB制作所. ALL RIGHTS RESERVED.</p>
           </div>
         </div>
       </footer>
@@ -661,5 +730,6 @@
       })();
     </script>
     <script src="/grid-particles.js"></script>
+    <script src="/menu.js"></script>
   </body>
 </html>

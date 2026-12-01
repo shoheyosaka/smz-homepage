@@ -19,6 +19,7 @@
 ├── grid-particles.js                   # 方眼の罫線を光の粒が走るアニメーション（全ページ共通）
 ├── menu.js                             # ハンバーガーメニューの開閉（全ページ共通）
 ├── shimizu-logo.jpeg                   # ロゴ・ファビコン
+├── profile-photo.jpg                   # プロフィール写真
 ├── aircon-house-cleaning-pc.jpg        # 制作実績のPC表示
 ├── payroll-invoice-system-work.png     # 制作実績のサムネイル
 ├── aircon-house-cleaning-sp.jpg        # 制作実績のスマホ表示
@@ -127,4 +128,4 @@ git push
 
 - [x] 画像3点（ロゴ・制作実績2点）を追加
 - [x] 「相談・見積もりを依頼する」ボタンを Google フォーム（`https://forms.gle/LRZBeRYDgYt1CrgJ7`）につなぐ
-- [ ] プロフィール写真の差し替え（現在はアイコンのみ）
+- [x] プロフィール写真の差し替え

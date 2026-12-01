@@ -59,7 +59,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700&family=Zen+Maru+Gothic:wght@500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700&family=Shippori+Mincho:wght@400;500&family=Zen+Maru+Gothic:wght@500;700&display=swap"
       rel="stylesheet"
     />
     <script>
@@ -538,6 +538,10 @@
           background-size: 100% 100%;
         }
       }
+      [data-bg-marquee] {
+        transform: translateX(var(--x, 0));
+        will-change: transform;
+      }
       [data-services-marquee] {
         transform: translateX(var(--x, 0));
         will-change: transform;
@@ -943,9 +947,82 @@
       }
 
       /* トップ（Minimal Editorial） */
-      .js-anim [data-ed],
-      .js-anim [data-ed-line],
-      .js-anim [data-ed-sphere] {
+      /* 見出し：演出があるときだけ最初は大きく。最後は GSAP で 20px まで小さくする */
+      .js-anim .ed-title {
+        font-size: clamp(3.2rem, 15vw, min(10.5rem, 19vh));
+        margin-top: clamp(1.5rem, 4vh, 2.5rem);
+      }
+      /* スマホの最終形：2行を1行につなげる */
+      .ed-oneline [data-ed-line] {
+        display: inline-block;
+        margin-top: 0;
+      }
+      @media (max-width: 1023px) {
+        html:not(.js-anim) .ed-title [data-ed-line] {
+          display: inline-block;
+          margin-top: 0;
+        }
+      }
+      .wl {
+        stroke-dasharray: 1;
+        stroke-dashoffset: 0;
+      }
+      .js-anim [data-wire] .wl {
+        stroke-dashoffset: 1;
+      }
+      .js-anim [data-hero-grid] {
+        opacity: 0 !important;
+      }
+      .js-anim [data-hero-grid].is-on {
+        opacity: 1 !important;
+        transition: opacity 1.4s ease;
+      }
+      .js-anim div[data-hero-grid].is-on {
+        opacity: 0.35 !important;
+      }
+      .js-anim [data-hero-art] [data-art] {
+        opacity: 0;
+      }
+      html:not(.js-anim) [data-wire] {
+        visibility: hidden;
+      }
+      .js-anim [data-ed] {
+        opacity: 0;
+      }
+      /* キャッチコピー：1文字ずつ見えない窓の中から下からせり上がる */
+      .ed-mask {
+        display: inline-block;
+        overflow: hidden;
+        /* 濁点などが窓からはみ出して切れないよう、上下左右に余裕を持たせる（見た目の位置は変えない） */
+        padding: 0.25em 0.12em 0.15em;
+        margin: -0.25em -0.12em -0.15em;
+        vertical-align: bottom;
+      }
+      .ed-serif,
+      .ed-acc.ed-serif {
+        font-family: "Shippori Mincho", "Noto Serif JP", serif;
+        font-weight: 400;
+        letter-spacing: -0.02em;
+      }
+      .ed-ch,
+      .ed-acc {
+        display: inline-block;
+        will-change: transform;
+      }
+      .ed-acc {
+        font-weight: 400;
+        color: transparent;
+        background-image: linear-gradient(90deg, var(--color-brand) 0%, var(--color-brand) 38%, var(--color-gold) 100%);
+        background-size: var(--lw, 100%) 100%;
+        background-position: var(--ox, 0px) 0;
+        background-repeat: no-repeat;
+        -webkit-background-clip: text;
+        background-clip: text;
+      }
+      .js-anim .ed-ch {
+        transform: translateY(115%);
+      }
+      .js-anim .ed-acc {
         opacity: 0;
       }
       .ed-accent {
@@ -953,31 +1030,6 @@
         -webkit-background-clip: text;
         background-clip: text;
         color: transparent;
-      }
-      /* ガラスの球体：半透明の面＋縁の光＋ハイライト。後ろの曲線がぼやけて透けて見える */
-      .ed-glass {
-        background: radial-gradient(circle at 30% 24%, rgb(255 255 255 / 0.95) 0%, rgb(255 255 255 / 0.45) 20%, rgb(67 156 228 / 0.06) 48%, rgb(67 156 228 / 0.16) 82%, rgb(67 156 228 / 0.26) 100%);
-        -webkit-backdrop-filter: blur(5px) saturate(1.3);
-        backdrop-filter: blur(5px) saturate(1.3);
-        box-shadow:
-          inset 0 0 0 1px rgb(255 255 255 / 0.75),
-          inset 18px 26px 50px rgb(255 255 255 / 0.55),
-          inset -26px -36px 70px rgb(67 156 228 / 0.16),
-          0 60px 100px -50px rgb(67 156 228 / 0.28);
-      }
-      .ed-glass-shine {
-        background: radial-gradient(closest-side, rgb(255 255 255 / 0.95), rgb(255 255 255 / 0));
-        filter: blur(3px);
-        transform: rotate(-28deg);
-      }
-      .ed-glass-glow {
-        background: radial-gradient(closest-side, rgb(67 156 228 / 0.22), rgb(67 156 228 / 0));
-        filter: blur(10px);
-        transform: rotate(-22deg);
-      }
-      [data-ed-lines] ellipse,
-      [data-ed-lines] path {
-        stroke-dasharray: 1;
       }
       .ed-link {
         background: linear-gradient(currentColor, currentColor) left bottom / 100% 1px no-repeat;
@@ -1233,23 +1285,10 @@
       </div>
       <main id="top">
         <!-- トップ：Minimal Editorial。3段の大きな見出し・ガラスの球体・軌道の曲線・小さな英字で構成（動きは GSAP） -->
-        <section data-hero class="relative isolate flex min-h-[calc(100svh-4.5rem)] flex-col overflow-hidden bg-white">
-          <!-- 軌道の曲線（球体の後ろ。文字にはかからない位置） -->
-          <svg data-ed-lines class="pointer-events-none absolute inset-0 -z-20 hidden size-full text-brand sm:block" viewBox="0 0 1440 900" preserveAspectRatio="xMaxYMin slice" fill="none" aria-hidden="true">
-            <ellipse data-ed-orbit cx="1250" cy="118" rx="340" ry="82" transform="rotate(-14 1250 118)" pathLength="1" stroke="currentColor" stroke-width="1.3" vector-effect="non-scaling-stroke" opacity="0.5" />
-            <path d="M 1500 560 C 1340 640, 1220 700, 1100 905" pathLength="1" stroke="currentColor" stroke-width="0.7" vector-effect="non-scaling-stroke" opacity="0.4" />
-          </svg>
-          <!-- スマホ用の曲線（球体のまわりの軌道と、見出しとプロフィールの間を流れる線） -->
-          <svg data-ed-lines class="pointer-events-none absolute inset-0 -z-20 size-full text-brand sm:hidden" viewBox="0 0 375 800" preserveAspectRatio="xMidYMin slice" fill="none" aria-hidden="true">
-            <ellipse cx="300" cy="92" rx="150" ry="32" transform="rotate(-14 300 92)" pathLength="1" stroke="currentColor" stroke-width="1.1" vector-effect="non-scaling-stroke" opacity="0.5" />
-            <path d="M 420 392 C 300 438, 160 462, -30 505" pathLength="1" stroke="currentColor" stroke-width="0.7" vector-effect="non-scaling-stroke" opacity="0.4" />
-          </svg>
-          <!-- ガラスの球体 -->
-          <div data-ed-sphere class="pointer-events-none absolute top-[4%] right-[-22vw] -z-10 size-[min(78vw,36rem)] sm:right-[-8vw] lg:top-[5%] lg:right-[-4vw]" aria-hidden="true">
-            <div class="ed-glass absolute inset-0 rounded-full"></div>
-            <div class="ed-glass-shine absolute top-[11%] left-[17%] h-[20%] w-[34%] rounded-full"></div>
-            <div class="ed-glass-glow absolute right-[12%] bottom-[9%] h-[16%] w-[44%] rounded-full"></div>
-          </div>
+        <section data-hero class="relative isolate flex flex-col overflow-hidden bg-white lg:min-h-[calc(100svh-4.5rem)]">
+          <!-- 方眼の罫線と、その上を右側から外へ走る光の粒（/flow などと共通。描画は /grid-particles.js） -->
+          <div data-hero-grid class="pointer-events-none absolute inset-0 -z-30 bg-[linear-gradient(to_right,#e4e4e7_1px,transparent_1px),linear-gradient(to_bottom,#e4e4e7_1px,transparent_1px)] bg-[size:64px_64px] opacity-35 [mask-image:radial-gradient(circle_at_86%_12%,black_8%,transparent_40%)]" aria-hidden="true"></div>
+          <canvas data-hero-grid data-grid-particles data-cell="64" data-center-x="86%" data-center-y="12%" data-count="10" data-radius="0.24" class="grid-particles pointer-events-none absolute inset-0 -z-30 size-full" aria-hidden="true"></canvas>
 
           <!-- 下の端を白くなじませ、次の制作実績へ自然につなげる -->
           <div class="pointer-events-none absolute inset-x-0 bottom-0 -z-[5] h-40 bg-gradient-to-b from-white/0 to-white" aria-hidden="true"></div>
@@ -1260,17 +1299,64 @@
                 <p class="font-semibold text-[#666666]">WEB<br />DESIGN<br />STUDIO</p>
                 <p class="mt-4 text-zinc-400">OSAKA, JAPAN</p>
               </div>
-              <div data-ed class="hidden pt-1 text-right font-mono text-[10px] leading-[1.8] tracking-[0.3em] text-zinc-400 lg:block">
+              <div data-ed data-ed-info class="pt-0.5 text-right font-mono text-[9px] leading-[1.8] tracking-[0.18em] text-zinc-400 sm:text-[10px] sm:tracking-[0.3em] lg:pt-1">
                 <p>WEB / DESIGN / SYSTEM</p>
                 <p class="mt-3 inline-block border-r border-gold pr-3">DESIGN FOR<br />SMALL BUSINESS</p>
               </div>
             </div>
 
             <!-- メインコピー（3段の階段状） -->
-            <h1 class="mt-[clamp(1.5rem,4vh,2.5rem)] text-[clamp(2.8rem,13vw,min(9rem,16.5vh))] leading-[1.04] font-light tracking-[-0.065em] text-[#666666] [font-feature-settings:'palt']">
-              <span data-ed-line class="block whitespace-nowrap">ちょうどいい</span>
-              <span data-ed-line class="block whitespace-nowrap">を「<span class="ed-accent font-normal">つくる</span>」。</span>
+            <h1 data-ed-title aria-label="ちょうどいいを「つくる」。" class="ed-title mt-6 text-[30px] lg:mt-[14vh] lg:text-[72px] leading-[1.04] font-light tracking-[-0.065em] text-[#666666] [font-feature-settings:'palt']">
+              <!-- 見出しはすべて明朝体。文字ごとに 1 / 0.75 / 0.5 の3段階で大きさを変える -->
+              <span data-ed-line class="block whitespace-nowrap" aria-hidden="true"><span class="ed-mask" style="font-size: 1em"><span class="ed-ch ed-serif">ち</span></span><span class="ed-mask" style="font-size: 0.5em"><span class="ed-ch ed-serif">ょ</span></span><span class="ed-mask" style="font-size: 0.75em"><span class="ed-ch ed-serif">う</span></span><span class="ed-mask" style="font-size: 1em"><span class="ed-ch ed-serif">ど</span></span><span class="ed-mask" style="font-size: 0.75em"><span class="ed-ch ed-serif">い</span></span><span class="ed-mask" style="font-size: 0.75em"><span class="ed-ch ed-serif">い</span></span></span>
+              <span data-ed-line class="mt-[0.06em] block whitespace-nowrap" aria-hidden="true"><span class="ed-mask" style="font-size: 0.5em"><span class="ed-ch ed-serif">を</span></span><span class="ed-mask" style="font-size: 0.5em"><span class="ed-ch ed-serif">「</span></span><span class="ed-mask" style="font-size: 1.1em"><span class="ed-acc ed-serif">つ</span></span><span class="ed-mask" style="font-size: 1.1em"><span class="ed-acc ed-serif">く</span></span><span class="ed-mask" style="font-size: 1.1em"><span class="ed-acc ed-serif">る</span></span><span class="ed-mask" style="font-size: 0.5em"><span class="ed-ch ed-serif">」</span></span><span class="ed-mask" style="font-size: 0.5em"><span class="ed-ch ed-serif">。</span></span></span>
             </h1>
+
+            <!-- イラスト：Webサイトの骨組み（ワイヤーフレーム）を細い線で描く（描き終わったら消える） -->
+            <div class="relative mx-auto mt-10 w-full max-w-md lg:absolute lg:top-1/2 lg:right-8 lg:mt-0 lg:w-[min(52vw,44rem)] lg:max-w-none lg:-translate-y-1/2" aria-hidden="true">
+              <!-- ヒーロービジュアル：unDraw の素材（programming / responsive / city-life / plant）を色を整えて組み合わせたもの。ワイヤーフレームが右上へ移ったあとに現れる -->
+              <div data-hero-art class="hero-art absolute inset-0" role="img" aria-label="Webサイトを制作しているデスクのイラスト">
+                <span data-art="ring" class="absolute top-[30%] left-[36%] aspect-square w-[20%] rounded-full border border-gold/70"></span>
+                <span data-art="sun" class="absolute top-[6%] left-[24%] aspect-square w-[10%] rounded-full bg-gold/25"></span>
+                <img data-art="city" src="/hero-art/hero-city.svg" alt="" class="absolute bottom-[4%] left-[-4%] w-[96%] opacity-40" />
+                <img data-art="pages" src="/hero-art/hero-pages.svg" alt="" class="absolute top-[-3%] right-0 w-[46%]" />
+                <img data-art="desk" src="/hero-art/hero-desk.svg" alt="" class="absolute right-[2%] bottom-[4%] w-[64%]" />
+                <img data-art="plant" src="/hero-art/hero-plant.svg" alt="" class="absolute bottom-[4%] left-[25%] w-[7%] origin-bottom" />
+                <span data-art="floor" class="absolute right-[4%] bottom-[4%] left-[4%] h-px origin-left bg-zinc-300"></span>
+              </div>
+              <div data-wire class="relative">
+              <svg viewBox="0 0 600 440" class="w-full overflow-visible" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <g class="text-brand" stroke="currentColor" stroke-width="1.4" opacity="0.75">
+                  <!-- ブラウザの枠 -->
+                  <rect x="10" y="10" width="580" height="420" rx="10" class="wl" pathLength="1" />
+                  <path d="M 10 44 H 590" class="wl" pathLength="1" />
+                  <circle cx="32" cy="27" r="4" class="wl" pathLength="1" />
+                  <circle cx="48" cy="27" r="4" class="wl" pathLength="1" />
+                  <circle cx="64" cy="27" r="4" class="wl" pathLength="1" />
+                  <rect x="200" y="18" width="200" height="18" rx="9" class="wl" pathLength="1" />
+                  <!-- ヘッダー -->
+                  <rect x="40" y="64" width="56" height="16" rx="3" class="wl" pathLength="1" />
+                  <path d="M 410 72 H 440 M 458 72 H 488 M 506 72 H 536" class="wl" pathLength="1" />
+                  <!-- メインの見出しと本文 -->
+                  <path d="M 40 122 H 262" stroke-width="3" class="wl" pathLength="1" />
+                  <path d="M 40 150 H 214" stroke-width="3" class="wl" pathLength="1" />
+                  <path d="M 40 184 H 250 M 40 200 H 226 M 40 216 H 190" stroke-width="1" class="wl" pathLength="1" />
+                  <!-- 画像の枠 -->
+                  <rect x="316" y="100" width="234" height="170" rx="6" class="wl" pathLength="1" />
+                  <path d="M 330 252 L 392 192 L 430 228 L 462 200 L 536 252" class="wl" pathLength="1" />
+                  <circle cx="500" cy="138" r="14" class="wl" pathLength="1" />
+                  <!-- 下のカード3枚 -->
+                  <rect x="40" y="312" width="160" height="88" rx="6" class="wl" pathLength="1" />
+                  <rect x="220" y="312" width="160" height="88" rx="6" class="wl" pathLength="1" />
+                  <rect x="400" y="312" width="160" height="88" rx="6" class="wl" pathLength="1" />
+                  <path d="M 58 338 H 140 M 58 356 H 176 M 238 338 H 320 M 238 356 H 356 M 418 338 H 500 M 418 356 H 536" stroke-width="1" class="wl" pathLength="1" />
+                </g>
+                <!-- ボタン（ゴールド） -->
+                <rect x="40" y="238" width="112" height="34" rx="17" style="stroke: var(--color-gold)" stroke-width="1.6" class="wl" pathLength="1" />
+                <path d="M 70 255 H 110 M 118 250 L 124 255 L 118 260" style="stroke: var(--color-gold)" stroke-width="1.4" class="wl" pathLength="1" />
+              </svg>
+              </div>
+            </div>
 
             <!-- 下部：ABOUT への導線と、次のセクションへのスクロール -->
             <div class="mt-auto grid grid-cols-[minmax(0,1fr)] items-end gap-10 pt-14 lg:pt-6">
@@ -1558,8 +1644,9 @@
             </div>
           </div>
         </section>
-        <section id="works" class="py-24 lg:py-32">
-          <div class="mx-auto max-w-7xl px-5 lg:px-8">
+        <section id="works" class="relative overflow-x-clip py-24 lg:py-32">
+          <p data-bg-marquee data-dir="right" class="pointer-events-none absolute top-8 left-0 font-semibold whitespace-nowrap select-none text-[clamp(5rem,16vw,15rem)] leading-none tracking-[-0.04em] lg:top-4 text-zinc-100" aria-hidden="true">WORKS · WORKS · WORKS</p>
+          <div class="relative mx-auto max-w-7xl px-5 lg:px-8">
             <div data-reveal="true" class="max-w-2xl">
               <div class="mb-5 flex items-center gap-3 text-xs font-semibold tracking-[0.18em] text-brand">
                 <span class="h-px w-8 bg-gold"></span>
@@ -1575,7 +1662,8 @@
             <article data-work class="grid items-center gap-10 lg:grid-cols-[1.25fr_0.75fr] lg:gap-16">
               <!-- 画像：白い幕が開いて、PC・スマホの画面が現れる（画面の中は自動でスクロール） -->
               <div class="relative">
-                <div data-work-stage class="relative aspect-[16/11] overflow-hidden rounded-3xl bg-zinc-100">
+                <a href="https://saigoofficial.com/" target="_blank" rel="noopener noreferrer" aria-label="プロキックボクサー SAIGO オフィシャルサイトを見る（新しいタブで開きます）" class="group/stage block rounded-3xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand">
+                <div data-work-stage class="relative aspect-[16/11] overflow-hidden rounded-3xl bg-zinc-100 transition-transform duration-500 group-hover/stage:scale-[1.015]">
                   <div data-work-parallax class="absolute inset-0">
                     <div class="work-pc absolute top-[8%] left-[5%] w-[80%] overflow-hidden rounded-lg border border-zinc-200 bg-white shadow-2xl shadow-zinc-300/50">
                       <div class="flex h-5 items-center gap-1 border-b border-zinc-200 px-2.5 sm:h-6"><span class="size-1.5 rounded-full bg-zinc-300"></span><span class="size-1.5 rounded-full bg-zinc-300"></span><span class="size-1.5 rounded-full bg-zinc-300"></span><span class="ml-2 h-2 flex-1 rounded bg-zinc-100"></span></div>
@@ -1589,8 +1677,10 @@
                       </div>
                     </div>
                   </div>
+                  <span class="pointer-events-none absolute right-4 bottom-4 flex translate-y-2 items-center gap-1.5 rounded-full bg-white/90 px-3.5 py-1.5 font-mono text-[10px] font-semibold tracking-[0.2em] text-[#666666] opacity-0 shadow-sm backdrop-blur transition duration-300 group-hover/stage:translate-y-0 group-hover/stage:opacity-100" aria-hidden="true">VIEW SITE <svg class="size-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"></path></svg></span>
                   <span class="work-curtain absolute inset-0 bg-white" aria-hidden="true"></span>
                 </div>
+                </a>
               </div>
               <div>
                 <p class="work-line font-mono text-[10px] tracking-widest text-zinc-400" style="--l: -2"><span class="text-gold font-semibold">01</span> / WEB DESIGN / CLIENT WORK</p>
@@ -1609,16 +1699,13 @@
                       <dd class="flex flex-wrap gap-1.5"><span class="rounded-full border border-zinc-200 px-3 py-1 text-xs text-zinc-600">サポーター（応援）機能</span><span class="rounded-full border border-zinc-200 px-3 py-1 text-xs text-zinc-600">グッズ販売</span><span class="rounded-full border border-zinc-200 px-3 py-1 text-xs text-zinc-600">Stripe 決済</span><span class="rounded-full border border-zinc-200 px-3 py-1 text-xs text-zinc-600">ニュース</span><span class="rounded-full border border-zinc-200 px-3 py-1 text-xs text-zinc-600">戦績</span><span class="rounded-full border border-zinc-200 px-3 py-1 text-xs text-zinc-600">ギャラリー</span><span class="rounded-full border border-zinc-200 px-3 py-1 text-xs text-zinc-600">スポンサー紹介</span><span class="rounded-full border border-zinc-200 px-3 py-1 text-xs text-zinc-600">SEO・サイトマップ</span></dd>
                     </div>
                 </dl>
-                <a href="https://saigoofficial.com/" target="_blank" rel="noopener noreferrer" class="work-line group mt-6 inline-flex items-center gap-2 text-sm font-semibold text-brand" style="--l: 3">
-                  saigoofficial.com
-                  <svg aria-hidden="true" class="size-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"></path></svg>
-                </a>
               </div>
             </article>
             <article data-work class="grid items-center gap-10 lg:grid-cols-[0.75fr_1.25fr] lg:gap-16">
               <!-- 画像：白い幕が開いて、PC・スマホの画面が現れる（画面の中は自動でスクロール） -->
               <div class="relative lg:order-2">
-                <div data-work-stage class="relative aspect-[16/11] overflow-hidden rounded-3xl bg-zinc-100">
+                <a href="https://help877.com/" target="_blank" rel="noopener noreferrer" aria-label="地域密着のエアコン・ハウスクリーニング専門店のサイトを見る（新しいタブで開きます）" class="group/stage block rounded-3xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand">
+                <div data-work-stage class="relative aspect-[16/11] overflow-hidden rounded-3xl bg-zinc-100 transition-transform duration-500 group-hover/stage:scale-[1.015]">
                   <div data-work-parallax class="absolute inset-0">
                     <div class="work-pc absolute top-[8%] left-[5%] w-[80%] overflow-hidden rounded-lg border border-zinc-200 bg-white shadow-2xl shadow-zinc-300/50">
                       <div class="flex h-5 items-center gap-1 border-b border-zinc-200 px-2.5 sm:h-6"><span class="size-1.5 rounded-full bg-zinc-300"></span><span class="size-1.5 rounded-full bg-zinc-300"></span><span class="size-1.5 rounded-full bg-zinc-300"></span><span class="ml-2 h-2 flex-1 rounded bg-zinc-100"></span></div>
@@ -1632,8 +1719,10 @@
                       </div>
                     </div>
                   </div>
+                  <span class="pointer-events-none absolute right-4 bottom-4 flex translate-y-2 items-center gap-1.5 rounded-full bg-white/90 px-3.5 py-1.5 font-mono text-[10px] font-semibold tracking-[0.2em] text-[#666666] opacity-0 shadow-sm backdrop-blur transition duration-300 group-hover/stage:translate-y-0 group-hover/stage:opacity-100" aria-hidden="true">VIEW SITE <svg class="size-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"></path></svg></span>
                   <span class="work-curtain absolute inset-0 bg-white" aria-hidden="true"></span>
                 </div>
+                </a>
               </div>
               <div>
                 <p class="work-line font-mono text-[10px] tracking-widest text-zinc-400" style="--l: -2"><span class="text-gold font-semibold">02</span> / WEB DESIGN / CLIENT WORK</p>
@@ -1648,16 +1737,13 @@
                       <dd class="text-sm leading-7 text-zinc-600">サービスの強みをひと目で伝えるトップ画面と、電話・LINE・メールの3つの相談ボタンを画面下に常に表示するスマホ向けの作りにしました。</dd>
                     </div>
                 </dl>
-                <a href="https://help877.com/" target="_blank" rel="noopener noreferrer" class="work-line group mt-6 inline-flex items-center gap-2 text-sm font-semibold text-brand" style="--l: 2">
-                  help877.com
-                  <svg aria-hidden="true" class="size-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"></path></svg>
-                </a>
               </div>
             </article>
             <article data-work class="grid items-center gap-10 lg:grid-cols-[1.25fr_0.75fr] lg:gap-16">
               <!-- 画像：白い幕が開いて、PC・スマホの画面が現れる（画面の中は自動でスクロール） -->
               <div class="relative">
-                <div data-work-stage class="relative aspect-[16/11] overflow-hidden rounded-3xl bg-zinc-100">
+                <a href="https://bubbosu.com/" target="_blank" rel="noopener noreferrer" aria-label="アーティスト ブッボス（BUBBOSU）オフィシャルサイトを見る（新しいタブで開きます）" class="group/stage block rounded-3xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand">
+                <div data-work-stage class="relative aspect-[16/11] overflow-hidden rounded-3xl bg-zinc-100 transition-transform duration-500 group-hover/stage:scale-[1.015]">
                   <div data-work-parallax class="absolute inset-0">
                     <div class="work-pc absolute top-[8%] left-[5%] w-[80%] overflow-hidden rounded-lg border border-zinc-200 bg-white shadow-2xl shadow-zinc-300/50">
                       <div class="flex h-5 items-center gap-1 border-b border-zinc-200 px-2.5 sm:h-6"><span class="size-1.5 rounded-full bg-zinc-300"></span><span class="size-1.5 rounded-full bg-zinc-300"></span><span class="size-1.5 rounded-full bg-zinc-300"></span><span class="ml-2 h-2 flex-1 rounded bg-zinc-100"></span></div>
@@ -1671,8 +1757,10 @@
                       </div>
                     </div>
                   </div>
+                  <span class="pointer-events-none absolute right-4 bottom-4 flex translate-y-2 items-center gap-1.5 rounded-full bg-white/90 px-3.5 py-1.5 font-mono text-[10px] font-semibold tracking-[0.2em] text-[#666666] opacity-0 shadow-sm backdrop-blur transition duration-300 group-hover/stage:translate-y-0 group-hover/stage:opacity-100" aria-hidden="true">VIEW SITE <svg class="size-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"></path></svg></span>
                   <span class="work-curtain absolute inset-0 bg-white" aria-hidden="true"></span>
                 </div>
+                </a>
               </div>
               <div>
                 <p class="work-line font-mono text-[10px] tracking-widest text-zinc-400" style="--l: -2"><span class="text-gold font-semibold">03</span> / WEB DESIGN / CLIENT WORK</p>
@@ -1691,10 +1779,6 @@
                       <dd class="flex flex-wrap gap-1.5"><span class="rounded-full border border-zinc-200 px-3 py-1 text-xs text-zinc-600">アニメーション演出</span><span class="rounded-full border border-zinc-200 px-3 py-1 text-xs text-zinc-600">ギミック</span><span class="rounded-full border border-zinc-200 px-3 py-1 text-xs text-zinc-600">作品紹介</span><span class="rounded-full border border-zinc-200 px-3 py-1 text-xs text-zinc-600">活動紹介</span><span class="rounded-full border border-zinc-200 px-3 py-1 text-xs text-zinc-600">お問い合わせ</span></dd>
                     </div>
                 </dl>
-                <a href="https://bubbosu.com/" target="_blank" rel="noopener noreferrer" class="work-line group mt-6 inline-flex items-center gap-2 text-sm font-semibold text-brand" style="--l: 3">
-                  bubbosu.com
-                  <svg aria-hidden="true" class="size-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"></path></svg>
-                </a>
               </div>
             </article>
             </div>
@@ -1706,8 +1790,9 @@
             </div>
           </div>
         </section>
-        <section class="border-y border-zinc-200 bg-zinc-100 py-24 lg:py-32">
-          <div class="mx-auto max-w-7xl px-5 lg:px-8">
+        <section class="relative overflow-x-clip border-y border-zinc-200 bg-zinc-100 py-24 lg:py-32">
+          <p data-bg-marquee data-dir="left" class="pointer-events-none absolute top-8 left-0 font-semibold whitespace-nowrap select-none text-[clamp(5rem,16vw,15rem)] leading-none tracking-[-0.04em] lg:top-4 text-zinc-200/70" aria-hidden="true">PROCESS · PROCESS · PROCESS</p>
+          <div class="relative mx-auto max-w-7xl px-5 lg:px-8">
             <div data-reveal="true" class="max-w-2xl">
               <div class="mb-5 flex items-center gap-3 text-xs font-semibold tracking-[0.18em] text-brand">
                 <span class="h-px w-8 bg-gold"></span>
@@ -1765,8 +1850,9 @@
             </ol>
           </div>
         </section>
-        <section id="price" class="py-24 lg:py-32">
-          <div class="mx-auto max-w-7xl px-5 lg:px-8">
+        <section id="price" class="relative overflow-x-clip py-24 lg:py-32">
+          <p data-bg-marquee data-dir="right" class="pointer-events-none absolute top-8 left-0 font-semibold whitespace-nowrap select-none text-[clamp(5rem,16vw,15rem)] leading-none tracking-[-0.04em] lg:top-4 text-zinc-100" aria-hidden="true">PRICE · PRICE · PRICE</p>
+          <div class="relative mx-auto max-w-7xl px-5 lg:px-8">
             <div data-reveal="true" class="max-w-3xl">
               <div class="mb-5 flex items-center gap-3 text-xs font-semibold tracking-[0.18em] text-brand">
                 <span class="h-px w-8 bg-gold"></span>
@@ -2066,8 +2152,9 @@
           </div>
         </div>
         <!-- よくある質問：左に見出しと相談ボタン（PCでは追従）、右に質問（1つずつ開閉） -->
-        <section id="faq" data-faq class="border-y border-zinc-200 bg-zinc-50 py-24 lg:py-32">
-          <div class="mx-auto grid max-w-7xl gap-12 px-5 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20 lg:px-8">
+        <section id="faq" data-faq class="relative overflow-x-clip border-y border-zinc-200 bg-zinc-50 py-24 lg:py-32">
+          <p data-bg-marquee data-dir="left" class="pointer-events-none absolute top-8 left-0 font-semibold whitespace-nowrap select-none text-[clamp(5rem,16vw,15rem)] leading-none tracking-[-0.04em] lg:top-4 text-zinc-100" aria-hidden="true">FAQ · FAQ · FAQ · FAQ · FAQ</p>
+          <div class="relative mx-auto grid max-w-7xl gap-12 px-5 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20 lg:px-8">
             <div data-reveal="true" class="lg:sticky lg:top-28 lg:self-start">
               <div class="mb-5 flex items-center gap-3 text-xs font-semibold tracking-[0.18em] text-brand">
                 <span class="h-px w-8 bg-gold"></span>
@@ -2202,26 +2289,14 @@
         <section id="about" class="py-24 lg:py-32">
           <div class="mx-auto max-w-7xl px-5 lg:px-8">
             <div data-reveal="true" class="grid items-center gap-14 lg:grid-cols-2">
-              <div class="relative aspect-[4/3] overflow-hidden rounded-3xl bg-zinc-100">
+              <div class="relative aspect-square overflow-hidden rounded-3xl bg-zinc-100 sm:aspect-[4/3]">
                 <div
                   class="absolute inset-0 bg-[linear-gradient(to_right,#d4d4d8_1px,transparent_1px),linear-gradient(to_bottom,#d4d4d8_1px,transparent_1px)] bg-[size:40px_40px] opacity-50"
                 ></div>
                 <canvas data-grid-particles data-cell="40" data-center="[data-profile-visual]" data-count="10" data-radius="2" class="grid-particles pointer-events-none absolute inset-0 size-full" aria-hidden="true"></canvas>
-                <div class="absolute inset-0 grid place-items-center">
-                  <div data-profile-visual class="grid size-40 place-items-center rounded-full border border-zinc-300 bg-white shadow-xl">
-                    <svg
-                      aria-hidden="true"
-                      class="size-16 text-zinc-400"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      stroke="currentColor"
-                      stroke-width="1.7"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    >
-                      <circle cx="12" cy="8" r="4"></circle>
-                      <path d="M4 21a8 8 0 0 1 16 0"></path>
-                    </svg>
+                <div class="absolute inset-0 grid place-items-center pb-20 sm:pb-0">
+                  <div data-profile-visual class="size-40 overflow-hidden rounded-full border border-zinc-300 bg-white shadow-xl sm:size-48">
+                    <img src="/profile-photo.jpg" width="480" height="480" loading="lazy" decoding="async" alt="しみずWeb制作所の制作者のプロフィール写真" class="size-full object-cover" />
                   </div>
                 </div>
                 <div
@@ -2603,6 +2678,32 @@
       })();
     </script>
     <script>
+      // 制作実績・ご依頼の流れ・料金の目安・よくある質問：背景の大きな英字を、スクロールに合わせてゆっくり横へ流す
+      (() => {
+        const items = Array.from(document.querySelectorAll("[data-bg-marquee]"));
+        if (!items.length || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        let ticking = false;
+        const move = () => {
+          const vh = window.innerHeight;
+          items.forEach((el) => {
+            const rect = el.parentElement.getBoundingClientRect();
+            if (rect.bottom < 0 || rect.top > vh) return;
+            const progress = Math.min(Math.max((vh - rect.top) / (vh + rect.height), 0), 1);
+            const x = el.dataset.dir === "right" ? -30 + progress * 30 : -progress * 30;
+            el.style.setProperty("--x", `${x.toFixed(2)}%`);
+          });
+          ticking = false;
+        };
+        window.addEventListener("scroll", () => {
+          if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(move);
+          }
+        }, { passive: true });
+        move();
+      })();
+    </script>
+    <script>
       // サービス：見出しのマーカー、背景の英字の横流れ、デモのくり返し再生
       (() => {
         const section = document.querySelector("[data-services]");
@@ -2806,12 +2907,31 @@
         window.addEventListener("resize", fit);
       })();
     </script>
+    <script>
+      // キャッチコピーの「つくる」：1文字ずつに分かれていても、言葉全体で1本のグラデーションに見えるよう位置をずらす
+      (() => {
+        const chars = Array.from(document.querySelectorAll("[data-hero] .ed-acc"));
+        if (!chars.length) return;
+        const fit = () => {
+          const left = chars[0].getBoundingClientRect().left;
+          const right = chars[chars.length - 1].getBoundingClientRect().right;
+          chars.forEach((el) => {
+            el.style.setProperty("--lw", `${right - left}px`);
+            el.style.setProperty("--ox", `${left - el.getBoundingClientRect().left}px`);
+          });
+        };
+        window.smzFitAccent = fit;
+        fit();
+        document.fonts?.ready.then(fit);
+        window.addEventListener("resize", fit);
+      })();
+    </script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
     <script>
       // ファーストビュー（GSAP + ScrollTrigger）
-      // 表示時：球体と曲線 → 見出し3段 → 小さな情報・ABOUT の順にゆっくり現れる
-      // スクロール時：球体と軌道がゆっくり動き、見出しは段ごとに少しずつ違う速さで上へ流れる
+      // 表示時：見出しが1文字ずつせり上がり、「つくる」が書き込まれて色づく → 小さな情報・PROFILE が現れる
+      // スクロール時：見出しは段ごとに少しずつ違う速さで上へ流れる
       (() => {
         const root = document.documentElement;
         const hero = document.querySelector("[data-hero]");
@@ -2821,28 +2941,103 @@
           return;
         }
         gsap.registerPlugin(ScrollTrigger);
-        const sphere = hero.querySelector("[data-ed-sphere]");
-        const orbit = hero.querySelector("[data-ed-orbit]");
-        const strokes = hero.querySelectorAll("[data-ed-lines] ellipse, [data-ed-lines] path");
         const lines = hero.querySelectorAll("[data-ed-line]");
+        const line1 = lines[0].querySelectorAll(".ed-ch");
+        const line2 = lines[1].querySelectorAll(".ed-ch");
+        const accent = hero.querySelectorAll(".ed-acc");
         const small = hero.querySelectorAll("[data-ed]");
+
+        // 見出しの最終形：スマホは 26px でラベルの下、PCは 44px で左側の中段（ラベルと PROFILE の間の真ん中）
+        const title = hero.querySelector("[data-ed-title]");
+        let settled = false;
+        function settleTitle(animate) {
+          const lg = window.matchMedia("(min-width: 1024px)").matches;
+          if (lg) {
+            // PC：72px の2行のまま、左側の中段（ラベルと PROFILE の間の真ん中）へ
+            title.classList.remove("ed-oneline");
+            const size = 72;
+            const before = { fontSize: title.style.fontSize, marginTop: title.style.marginTop };
+            title.style.fontSize = `${size}px`;
+            title.style.marginTop = "0px";
+            const top = title.getBoundingClientRect().top;
+            const height = title.offsetHeight;
+            const label = hero.querySelector("[data-ed]").getBoundingClientRect().bottom;
+            const profile = hero.querySelector("[data-ed].border-t").getBoundingClientRect().top;
+            const margin = Math.max(24, label + (profile - label - height) / 2 - top);
+            Object.assign(title.style, before);
+            const props = { fontSize: size, marginTop: margin };
+            if (animate) gsap.to(title, { ...props, duration: 1.4, ease: "power3.inOut", onUpdate: () => window.smzFitAccent?.() });
+            else {
+              gsap.set(title, props);
+              window.smzFitAccent?.();
+            }
+          } else {
+            // スマホ：30px の1行へ。文字ごとに今の位置・大きさから新しい位置へ動かす（FLIP）
+            const boxes = Array.from(title.querySelectorAll(".ed-mask"));
+            const first = boxes.map((el) => el.getBoundingClientRect());
+            title.classList.add("ed-oneline");
+            gsap.set(title, { fontSize: 30, marginTop: 24 });
+            window.smzFitAccent?.();
+            if (animate) {
+              boxes.forEach((el, i) => {
+                const last = el.getBoundingClientRect();
+                gsap.fromTo(
+                  el,
+                  {
+                    x: first[i].left - last.left,
+                    y: first[i].top - last.top,
+                    scale: first[i].width / last.width,
+                    transformOrigin: "0% 0%",
+                  },
+                  { x: 0, y: 0, scale: 1, duration: 1.3, ease: "power3.inOut", delay: i * 0.02 },
+                );
+              });
+            }
+          }
+          settled = true;
+        }
+        window.addEventListener("resize", () => settled && settleTitle(false));
 
         const intro = gsap.timeline({ defaults: { ease: "power3.out" } });
         intro
-          .fromTo(sphere, { opacity: 0, scale: 0.9, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 2.2 }, 0)
-          .fromTo(strokes, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 2.6, ease: "power2.inOut", stagger: 0.3 }, 0.2)
-          .fromTo(lines, { opacity: 0, yPercent: 40, filter: "blur(10px)" }, { opacity: 1, yPercent: 0, filter: "blur(0px)", duration: 1.6, stagger: 0.18 }, 0.35)
-          .fromTo(small, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 1.2, stagger: 0.08 }, 1.1);
+          // 1行目「ちょうどいい」が1文字ずつせり上がる → 2行目「を「　」。」も同じように
+          .to(line1, { y: 0, duration: 1.1, ease: "power4.out", stagger: 0.06 }, 0.35)
+          .to(line2, { y: 0, duration: 1.1, ease: "power4.out", stagger: 0.07 }, 0.8)
+          // 一拍おいて、かっこの中に「つくる」が書くように現れ、グレーから青へ色づく
+          .set(accent, { color: "rgb(102 102 102 / 1)" }, 0)
+          .fromTo(accent, { opacity: 0, clipPath: "inset(0 100% 0 0)", y: 6 }, { opacity: 1, clipPath: "inset(0 0% 0 0)", y: 0, duration: 0.7, ease: "power2.inOut", stagger: 0.2 }, 1.75)
+          .to(accent, { color: "rgb(102 102 102 / 0)", duration: 1, ease: "power1.inOut", stagger: 0.14 }, 2.5)
+          .fromTo(small, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 1.2, stagger: 0.08 }, 1.6)
+          // 全部の文字が出そろったら、見出しを最終の大きさ・位置へ
+          .add(() => settleTitle(true), 3.7);
 
-        // 球体はゆっくり浮遊、軌道はゆっくり回る
-        gsap.to(sphere, { y: "+=16", duration: 5, ease: "sine.inOut", repeat: -1, yoyo: true, delay: 2.2 });
-        gsap.to(orbit, { rotation: 4, svgOrigin: "1250 118", duration: 12, ease: "sine.inOut", repeat: -1, yoyo: true });
+        // イラスト：骨組みの線を1本ずつ描く → 描き終わったらそのまま消える
+        const wire = hero.querySelector("[data-wire]");
+        if (wire) {
+          const parts = wire.querySelectorAll(".wl");
+          intro
+            .to(parts, { strokeDashoffset: 0, duration: 1.3, ease: "power2.inOut", stagger: 0.07 }, 4.2)
+            .to(wire, { opacity: 0, scale: 0.97, duration: 0.8, ease: "power2.in" }, 7.2);
 
-        // スクロール連動
+          // ヒーロービジュアル：空いた場所に、輪 → 街並み → Webページ → 机の人物 → 植物の順に現れる
+          const art = (name) => hero.querySelector(`[data-art="${name}"]`);
+          intro
+            .fromTo(art("ring"), { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 1.2, ease: "power3.out" }, 7.6)
+            .fromTo(art("sun"), { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 1.2, ease: "back.out(1.6)" }, 7.75)
+            .fromTo(art("floor"), { opacity: 1, scaleX: 0 }, { scaleX: 1, duration: 1, ease: "power2.inOut" }, 7.7)
+            .fromTo(art("city"), { opacity: 0, y: 16 }, { opacity: 0.4, y: 0, duration: 1.2 }, 7.9)
+            .fromTo(art("pages"), { opacity: 0, y: -28 }, { opacity: 1, y: 0, duration: 1.1, ease: "power3.out" }, 8.1)
+            .fromTo(art("desk"), { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 1.1, ease: "power3.out" }, 8.3)
+            .fromTo(art("plant"), { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.9, ease: "back.out(1.8)" }, 8.7)
+            // 最後に、方眼と光の粒をふわっと表示する
+            .add(() => hero.querySelectorAll("[data-hero-grid]").forEach((el) => el.classList.add("is-on")), 9.4);
+
+        }
+
+        // スクロール連動：見出しは段ごとに少しずつ違う速さで上へ流れる
         const scroll = { trigger: hero, start: "top top", end: "bottom top", scrub: 1.2 };
-        gsap.to(sphere, { yPercent: 22, xPercent: -6, rotation: 8, scrollTrigger: scroll });
-        gsap.to(hero.querySelector("[data-ed-lines]"), { yPercent: 10, scrollTrigger: scroll });
-        lines.forEach((line, i) => gsap.to(line, { y: -(40 + i * 35), scrollTrigger: scroll }));
+        lines.forEach((line, i) => gsap.to(line, { y: -(8 + i * 6), scrollTrigger: scroll }));
+        gsap.to(hero.querySelector("[data-wire] svg"), { y: -30, scrollTrigger: scroll });
       })();
     </script>
     <script src="/grid-particles.js"></script>

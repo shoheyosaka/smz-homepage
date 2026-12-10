@@ -59,7 +59,7 @@
         x,
         y,
         dir: options[Math.floor(rand(0, options.length))],
-        speed: rand(30, 60),
+        speed: rand(18, 36),
         wait: delay,
         corners: [{ x, y }], // 尾の根元（出発点）
       };

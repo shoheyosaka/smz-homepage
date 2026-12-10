@@ -177,7 +177,7 @@
         <section data-hero class="relative isolate flex flex-col overflow-hidden bg-white lg:min-h-[calc(100svh-4.5rem)]">
           <!-- 方眼の罫線と、その上を右側から外へ走る光の粒（/flow などと共通。描画は /grid-particles.js） -->
           <div data-hero-grid class="pointer-events-none absolute inset-0 -z-30 bg-[linear-gradient(to_right,#e4e4e7_1px,transparent_1px),linear-gradient(to_bottom,#e4e4e7_1px,transparent_1px)] bg-[size:64px_64px] opacity-35 [mask-image:radial-gradient(circle_at_86%_12%,black_8%,transparent_40%)]" aria-hidden="true"></div>
-          <canvas data-hero-grid data-grid-particles data-cell="64" data-center-x="86%" data-center-y="12%" data-count="10" data-radius="0.24" class="grid-particles pointer-events-none absolute inset-0 -z-30 size-full" aria-hidden="true"></canvas>
+          <canvas data-hero-grid data-grid-particles data-cell="64" data-center-x="86%" data-center-y="12%" data-count="6" data-radius="0.24" class="grid-particles pointer-events-none absolute inset-0 -z-30 size-full" aria-hidden="true"></canvas>
 
           <!-- 下の端を白くなじませ、次の制作実績へ自然につなげる -->
           <div class="pointer-events-none absolute inset-x-0 bottom-0 -z-[5] h-40 bg-gradient-to-b from-white/0 to-white" aria-hidden="true"></div>
@@ -1204,7 +1204,7 @@
                 <div
                   class="absolute inset-0 bg-[linear-gradient(to_right,#d4d4d8_1px,transparent_1px),linear-gradient(to_bottom,#d4d4d8_1px,transparent_1px)] bg-[size:40px_40px] opacity-50"
                 ></div>
-                <canvas data-grid-particles data-cell="40" data-center="[data-profile-visual]" data-count="10" data-radius="2" class="grid-particles pointer-events-none absolute inset-0 size-full" aria-hidden="true"></canvas>
+                <canvas data-grid-particles data-cell="40" data-center="[data-profile-visual]" data-count="6" data-radius="2" class="grid-particles pointer-events-none absolute inset-0 size-full" aria-hidden="true"></canvas>
                 <div class="absolute inset-0 grid place-items-center pb-20 sm:pb-0">
                   <div data-profile-visual class="size-40 overflow-hidden rounded-full border border-zinc-300 bg-white shadow-xl sm:size-48">
                     <img src="/profile-photo.jpg" width="480" height="480" loading="lazy" decoding="async" alt="しみずWeb制作所の制作者のプロフィール写真" class="size-full object-cover" />
@@ -1865,6 +1865,9 @@
         const title = hero.querySelector("[data-ed-title]");
         let settled = false;
         function settleTitle(animate) {
+          // 動いている途中の見出しの演出を止めてから、最終形を決め直す
+          gsap.killTweensOf(title);
+          gsap.killTweensOf(title.querySelectorAll(".ed-mask"));
           const lg = window.matchMedia("(min-width: 1024px)").matches;
           if (lg) {
             // PC：72px の2行のまま、左側の中段（ラベルと PROFILE の間の真ん中）へ
@@ -1962,7 +1965,19 @@
           hero.querySelectorAll("[data-hero-grid]").forEach((el) => el.classList.add("is-on"));
         };
         events.forEach((type) => window.addEventListener(type, skip, { passive: true }));
-        intro.eventCallback("onComplete", () => events.forEach((type) => window.removeEventListener(type, skip)));
+        // 演出が終わったら、見出しが必ず最終形になっているように整え直す（途中でスクロールした・画面幅が変わった場合など）
+        const finish = () => {
+          const masks = title.querySelectorAll(".ed-mask");
+          gsap.set(masks, { clearProps: "transform" });
+          settleTitle(false);
+        };
+        intro.eventCallback("onComplete", () => {
+          events.forEach((type) => window.removeEventListener(type, skip));
+          finish();
+        });
+        // スクロールで画面上部へ戻ったとき・ページに戻ってきたときにも念のため整える
+        ScrollTrigger.create({ trigger: hero, start: "top top", onEnterBack: () => intro.progress() >= 1 && finish() });
+        window.addEventListener("pageshow", () => intro.progress() >= 1 && finish());
 
         // スクロール連動：見出しは段ごとに少しずつ違う速さで上へ流れる
         const scroll = { trigger: hero, start: "top top", end: "bottom top", scrub: 1.2 };
